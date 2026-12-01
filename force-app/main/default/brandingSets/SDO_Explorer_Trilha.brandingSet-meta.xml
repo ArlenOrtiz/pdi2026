@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BrandingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brandingSetProperty>
+        <propertyName>BRAND_COLOR</propertyName>
+        <propertyValue>#D97706</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>PAGE_BACKGROUND_COLOR</propertyName>
+        <propertyValue>#F5F1E8</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>HEADER_BACKGROUND_COLOR</propertyName>
+        <propertyValue>#1F3D2B</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>GLOBAL_NAVIGATION_COLOR</propertyName>
+        <propertyValue>#2E5A3E</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>BRAND_IMAGE</propertyName>
+        <propertyValue>/file-asset/SDO_Explorer_Logo?v=1</propertyValue>
+    </brandingSetProperty>
+    <masterLabel>SDO Explorer Trilha</masterLabel>
+</BrandingSet>

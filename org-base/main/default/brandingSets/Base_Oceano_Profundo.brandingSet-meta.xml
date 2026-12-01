@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BrandingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brandingSetProperty>
+        <propertyName>BRAND_COLOR</propertyName>
+        <propertyValue>#0D9488</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>PAGE_BACKGROUND_COLOR</propertyName>
+        <propertyValue>#E6F4F1</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>HEADER_BACKGROUND_COLOR</propertyName>
+        <propertyValue>#0A2540</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>GLOBAL_NAVIGATION_COLOR</propertyName>
+        <propertyValue>#0F3B5F</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>BRAND_IMAGE</propertyName>
+        <propertyValue>/file-asset/Base_Oceano_Logo?v=1</propertyValue>
+    </brandingSetProperty>
+    <masterLabel>Base Oceano Profundo</masterLabel>
+</BrandingSet>
