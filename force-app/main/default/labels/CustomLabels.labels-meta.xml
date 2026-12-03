@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>CA_ReclameAquiTipoConteudoEscrita</fullName>
+        <categories>ReclameAqui</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reclame Aqui: Content-Type das chamadas de escrita</shortDescription>
+        <value>text/plain</value>
+    </labels>
+</CustomLabels>

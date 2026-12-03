@@ -1,0 +1,825 @@
+﻿{
+  "status": 0,
+  "result": {
+    "checkOnly": true,
+    "completedDate": "2026-12-02T19:27:08.000Z",
+    "createdBy": "005bm00000RJuyD",
+    "createdByName": "Arlen Ortiz Lanzarin",
+    "createdDate": "2026-12-02T19:26:29.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_AtivoRA__c",
+          "id": "00Nbm00004Df4HREAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_IdPublicoRA__c",
+          "id": "00Nbm00004Df4HSEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_IdTicketRA__c",
+          "id": "00Nbm00004Df4HTEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_NotaRA__c",
+          "id": "00Nbm00004Df4HUEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_PodeSolicitarAvaliacaoRA__c",
+          "id": "00Nbm00004Df4HVEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_ResolvidoRA__c",
+          "id": "00Nbm00004Df4HWEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_StatusRA__c",
+          "id": "00Nbm00004Df4HXEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:26:43.000Z",
+          "deleted": false,
+          "fileName": "objects/Case.object",
+          "fullName": "Case.CA_UltimaModificacaoRA__c",
+          "id": "00Nbm00004Df4HYEAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:03.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiApiBase.cls",
+          "fullName": "ReclameAquiApiBase",
+          "id": "01pbm00000bG10XAAS",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiGetTicketsApi.cls",
+          "fullName": "ReclameAquiGetTicketsApi",
+          "id": "01pbm00000bG10YAAS",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiGetTicketsApiMocks.cls",
+          "fullName": "ReclameAquiGetTicketsApiMocks",
+          "id": "01pbm00000bG5XtAAK",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiGetTicketsApiTest.cls",
+          "fullName": "ReclameAquiGetTicketsApiTest",
+          "id": "01pbm00000bG5XuAAK",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiMultipartApiBase.cls",
+          "fullName": "ReclameAquiMultipartApiBase",
+          "id": "01pbm00000bUPtJAAW",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiPostApiMocks.cls",
+          "fullName": "ReclameAquiPostApiMocks",
+          "id": "01pbm00000bUPtKAAW",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiPostApiTest.cls",
+          "fullName": "ReclameAquiPostApiTest",
+          "id": "01pbm00000bUPtLAAW",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiPostMensagemPrivadaApi.cls",
+          "fullName": "ReclameAquiPostMensagemPrivadaApi",
+          "id": "01pbm00000bUPtMAAW",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiPostPedidoAvaliacaoApi.cls",
+          "fullName": "ReclameAquiPostPedidoAvaliacaoApi",
+          "id": "01pbm00000bUPtNAAW",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiPostRespostaPublicaApi.cls",
+          "fullName": "ReclameAquiPostRespostaPublicaApi",
+          "id": "01pbm00000bUPtOAAW",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiResponderCaseAction.cls",
+          "fullName": "ReclameAquiResponderCaseAction",
+          "id": "01pbm00000bUXdxAAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiRespostaService.cls",
+          "fullName": "ReclameAquiRespostaService",
+          "id": "01pbm00000bUXdyAAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiRespostaServiceTest.cls",
+          "fullName": "ReclameAquiRespostaServiceTest",
+          "id": "01pbm00000bUXdzAAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTestFactory.cls",
+          "fullName": "ReclameAquiTestFactory",
+          "id": "01pbm00000bG8nVAAS",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsDTO.cls",
+          "fullName": "ReclameAquiTicketsDTO",
+          "id": "01pbm00000bG8nWAAS",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsDTOTest.cls",
+          "fullName": "ReclameAquiTicketsDTOTest",
+          "id": "01pbm00000bG8nXAAS",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsFinalizerTest.cls",
+          "fullName": "ReclameAquiTicketsFinalizerTest",
+          "id": "01pbm00000bLBKvAAO",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsIntegracaoFinalizer.cls",
+          "fullName": "ReclameAquiTicketsIntegracaoFinalizer",
+          "id": "01pbm00000bLBKwAAO",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsIntegracaoQueueable.cls",
+          "fullName": "ReclameAquiTicketsIntegracaoQueueable",
+          "id": "01pbm00000bLBKxAAO",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsIntegracaoSchedule.cls",
+          "fullName": "ReclameAquiTicketsIntegracaoSchedule",
+          "id": "01pbm00000bLBKyAAO",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsIntegracaoTest.cls",
+          "fullName": "ReclameAquiTicketsIntegracaoTest",
+          "id": "01pbm00000bLBKzAAO",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsService.cls",
+          "fullName": "ReclameAquiTicketsService",
+          "id": "01pbm00000bGGBZAA4",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:04.000Z",
+          "deleted": false,
+          "fileName": "classes/ReclameAquiTicketsServiceTest.cls",
+          "fullName": "ReclameAquiTicketsServiceTest",
+          "id": "01pbm00000bGGBaAAO",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomLabel",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "labels/CustomLabels.labels",
+          "fullName": "CA_ReclameAquiTipoConteudoEscrita",
+          "id": "101bm00003P79RdAAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "NamedCredential",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "namedCredentials/CA_ReclameAqui.namedCredential",
+          "fullName": "CA_ReclameAqui",
+          "id": "0XAbm000002UGivGAG",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "Layout",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "layouts/Case-SDO - Case.layout",
+          "fullName": "Case-SDO - Case",
+          "id": "00hbm00000T8MAtAAN",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "QuickAction",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "quickActions/Case.CA_ResponderReclameAqui.quickAction",
+          "fullName": "Case.CA_ResponderReclameAqui",
+          "id": "09Dbm00000QzvqPEAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "Flow",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "flows/CA_Case_ResponderReclameAqui.flow",
+          "fullName": "CA_Case_ResponderReclameAqui",
+          "id": "301bm00003P9WAFAA3",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/CA_IntegracaoReclameAqui.permissionset",
+          "fullName": "CA_IntegracaoReclameAqui",
+          "id": "0PSbm00000eo5qHGAQ",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:07.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afbm00000qk3plCAA",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-02T19:27:08.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 37,
+    "numberComponentsTotal": 37,
+    "numberFiles": "62",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-02T19:26:29.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 51389,
+    "files": [
+      {
+        "fullName": "ReclameAquiApiBase",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiApiBase.cls"
+      },
+      {
+        "fullName": "ReclameAquiApiBase",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiApiBase.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiGetTicketsApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiGetTicketsApi.cls"
+      },
+      {
+        "fullName": "ReclameAquiGetTicketsApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiGetTicketsApi.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiGetTicketsApiMocks",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiGetTicketsApiMocks.cls"
+      },
+      {
+        "fullName": "ReclameAquiGetTicketsApiMocks",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiGetTicketsApiMocks.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiGetTicketsApiTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiGetTicketsApiTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiGetTicketsApiTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiGetTicketsApiTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiMultipartApiBase",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiMultipartApiBase.cls"
+      },
+      {
+        "fullName": "ReclameAquiMultipartApiBase",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiMultipartApiBase.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiPostApiMocks",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostApiMocks.cls"
+      },
+      {
+        "fullName": "ReclameAquiPostApiMocks",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostApiMocks.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiPostApiTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostApiTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiPostApiTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostApiTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiPostMensagemPrivadaApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostMensagemPrivadaApi.cls"
+      },
+      {
+        "fullName": "ReclameAquiPostMensagemPrivadaApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostMensagemPrivadaApi.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiPostPedidoAvaliacaoApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostPedidoAvaliacaoApi.cls"
+      },
+      {
+        "fullName": "ReclameAquiPostPedidoAvaliacaoApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostPedidoAvaliacaoApi.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiPostRespostaPublicaApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostRespostaPublicaApi.cls"
+      },
+      {
+        "fullName": "ReclameAquiPostRespostaPublicaApi",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiPostRespostaPublicaApi.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiResponderCaseAction",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiResponderCaseAction.cls"
+      },
+      {
+        "fullName": "ReclameAquiResponderCaseAction",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiResponderCaseAction.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiRespostaService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiRespostaService.cls"
+      },
+      {
+        "fullName": "ReclameAquiRespostaService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiRespostaService.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiRespostaServiceTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiRespostaServiceTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiRespostaServiceTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiRespostaServiceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTestFactory",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTestFactory.cls"
+      },
+      {
+        "fullName": "ReclameAquiTestFactory",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTestFactory.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsDTO",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsDTO.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsDTO",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsDTO.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsDTOTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsDTOTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsDTOTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsDTOTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsFinalizerTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsFinalizerTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsFinalizerTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsFinalizerTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoFinalizer",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoFinalizer.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoFinalizer",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoFinalizer.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoQueueable",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoQueueable.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoQueueable",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoQueueable.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoSchedule",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoSchedule.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoSchedule",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoSchedule.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsIntegracaoTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsIntegracaoTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsService.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsService.cls-meta.xml"
+      },
+      {
+        "fullName": "ReclameAquiTicketsServiceTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsServiceTest.cls"
+      },
+      {
+        "fullName": "ReclameAquiTicketsServiceTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\classes\\ReclameAquiTicketsServiceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_AtivoRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_AtivoRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_IdPublicoRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_IdPublicoRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_IdTicketRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_IdTicketRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_NotaRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_NotaRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_PodeSolicitarAvaliacaoRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_PodeSolicitarAvaliacaoRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_ResolvidoRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_ResolvidoRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_StatusRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_StatusRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_UltimaModificacaoRA__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\objects\\Case\\fields\\CA_UltimaModificacaoRA__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_ReclameAquiTipoConteudoEscrita",
+        "type": "CustomLabel",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\labels\\CustomLabels.labels-meta.xml"
+      },
+      {
+        "fullName": "CA_Case_ResponderReclameAqui",
+        "type": "Flow",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\flows\\CA_Case_ResponderReclameAqui.flow-meta.xml"
+      },
+      {
+        "fullName": "Case-SDO - Case",
+        "type": "Layout",
+        "state": "Changed",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\layouts\\Case-SDO - Case.layout-meta.xml"
+      },
+      {
+        "fullName": "CA_ReclameAqui",
+        "type": "NamedCredential",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\namedCredentials\\CA_ReclameAqui.namedCredential-meta.xml"
+      },
+      {
+        "fullName": "CA_IntegracaoReclameAqui",
+        "type": "PermissionSet",
+        "state": "Changed",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\permissionsets\\CA_IntegracaoReclameAqui.permissionset-meta.xml"
+      },
+      {
+        "fullName": "Case.CA_ResponderReclameAqui",
+        "type": "QuickAction",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\force-app\\main\\default\\quickActions\\Case.CA_ResponderReclameAqui.quickAction-meta.xml"
+      }
+    ],
+    "zipFileCount": 54,
+    "deployUrl": "https://co1782129172879.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afbm00000qk3plCAA%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

@@ -1,0 +1,108 @@
+=== Test Results
+TEST NAME                                                                                 OUTCOME  MESSAGE  RUNTIME (MS)
+────────────────────────────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+ReclameAquiTicketsServiceTest.deveBuscarSomenteOQueMudouDepoisDoUltimoCasoGravado         Pass              203         
+ReclameAquiTicketsServiceTest.deveDesfazerTudoQuandoGravacaoDeUmTicketFalha               Pass              835         
+ReclameAquiTicketsServiceTest.deveGravarOQueChegouQuandoUmaPaginaPosteriorEstouraOLimite  Pass              4780        
+ReclameAquiTicketsServiceTest.deveInserirNovosEAtualizarExistentesSemDuplicar             Pass              752         
+ReclameAquiTicketsServiceTest.deveManterAUltimaOcorrenciaQuandoUmTicketVemEmDuasPaginas   Pass              601         
+ReclameAquiTicketsServiceTest.devePararNoLimiteDePaginasEAvisarQueHaMais                  Pass              1558        
+ReclameAquiTicketsServiceTest.deveRegistrarFalhaNaoTratada                                Pass              67          
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoARequisicaoForRejeitada                  Pass              102         
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoExcederOLimiteDeRequisicoes              Pass              102         
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoFalharOTokenOAuth                        Pass              97          
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoIndisponivel                             Pass              94          
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoNaoAutorizado                            Pass              100         
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoOCorpoNaoForJson                         Pass              240         
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoOMetaNaoVier                             Pass              113         
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoOcorreTimeout                            Pass              113         
+ReclameAquiTicketsServiceTest.naoDeveGravarQuandoUmTicketVierSemId                        Pass              114         
+ReclameAquiGetTicketsApiTest.deveDeixarACalloutExceptionSubirSemLog                       Pass              69          
+ReclameAquiGetTicketsApiTest.deveEnviarPelaNamedCredentialERegistrarOLogDaChamada         Pass              10          
+ReclameAquiGetTicketsApiTest.deveMontarOsParametrosDaRAApi                                Pass              6           
+ReclameAquiGetTicketsApiTest.deveOmitirOFiltroDeDataNaPrimeiraCarga                       Pass              5           
+ReclameAquiGetTicketsApiTest.deveRegistrarOLogMesmoQuandoOStatusForDeErro                 Pass              7           
+ReclameAquiPostApiTest.deveApontarCadaApiParaSeuEndpoint                                  Pass              382         
+ReclameAquiPostApiTest.deveEnviarRespostaPublicaComoMultipart                             Pass              67          
+ReclameAquiPostApiTest.deveExporStatusECorpoQuandoARaRecusa                               Pass              17          
+ReclameAquiPostApiTest.deveUsarOMesmoBoundaryNoHeaderENoCorpo                             Pass              15          
+ReclameAquiTicketsDTOTest.deveConverterUmTicketCompleto                                   Pass              44          
+ReclameAquiTicketsDTOTest.deveLancarExcecaoQuandoDataOuTipoEstiveremForaDoContrato        Pass              12          
+ReclameAquiTicketsDTOTest.deveLancarExcecaoQuandoOCorpoNaoForJson                         Pass              6           
+ReclameAquiTicketsDTOTest.deveLerAPaginacaoDoMeta                                         Pass              7           
+ReclameAquiTicketsDTOTest.deveTratarCamposAusentesSemErro                                 Pass              8           
+ReclameAquiTicketsDTOTest.deveTratarNotaMenosUmComoSemAvaliacao                           Pass              8           
+ReclameAquiTicketsDTOTest.deveTratarRespostaSemTickets                                    Pass              6           
+ReclameAquiTicketsFinalizerTest.deveRegistrarLogQuandoQueueTerminaComExcecaoNaoTratada    Pass              231         
+ReclameAquiTicketsFinalizerTest.naoDeveRegistrarLogQuandoQueueTerminaComSucesso           Pass              16          
+ReclameAquiTicketsIntegracaoTest.deveAgendarOJobHorario                                   Pass              295         
+ReclameAquiTicketsIntegracaoTest.deveImportarTicketsAoExecutarOQueueable                  Pass              2001        
+ReclameAquiTicketsIntegracaoTest.deveReenfileirarQuandoAindaHaPaginas                     Pass              1045        
+ReclameAquiTicketsIntegracaoTest.naoDeveReenfileirarQuandoOsTicketsAcabaram               Pass              82          
+ReclameAquiRespostaServiceTest.deveEnviarPedidoDeAvaliacaoSemMensagem                     Pass              177         
+ReclameAquiRespostaServiceTest.deveEnviarRespostaPublicaERegistrarLog                     Pass              139         
+ReclameAquiRespostaServiceTest.deveRegistrarFalhaDeConexao                                Pass              97          
+ReclameAquiRespostaServiceTest.deveRepassarMensagemDaRaQuandoCodigoForDesconhecido        Pass              64          
+ReclameAquiRespostaServiceTest.deveResponderPelaAcaoInvocavel                             Pass              81          
+ReclameAquiRespostaServiceTest.deveResponderVariosCasosNaMesmaTransacao                   Pass              107         
+ReclameAquiRespostaServiceTest.deveTraduzirAcaoIndisponivel                               Pass              63          
+ReclameAquiRespostaServiceTest.deveTraduzirLimiteDeRequisicoes                            Pass              73          
+ReclameAquiRespostaServiceTest.deveTraduzirMensagemRepetida                               Pass              93          
+ReclameAquiRespostaServiceTest.deveTraduzirNaoAutorizado                                  Pass              71          
+ReclameAquiRespostaServiceTest.deveTraduzirRaIndisponivel                                 Pass              71          
+ReclameAquiRespostaServiceTest.deveTraduzirTicketInativo                                  Pass              69          
+ReclameAquiRespostaServiceTest.deveTraduzirTicketInexistente                              Pass              71          
+ReclameAquiRespostaServiceTest.deveUsarMensagemGenericaQuandoErroNaoForJson               Pass              73          
+ReclameAquiRespostaServiceTest.naoDeveChamarARaComAcaoDesconhecida                        Pass              43          
+ReclameAquiRespostaServiceTest.naoDeveChamarARaParaCasoSemTicket                          Pass              33          
+ReclameAquiRespostaServiceTest.naoDeveEnviarMensagemVazia                                 Pass              23          
+
+
+=== Apex Code Coverage by Class
+CLASSES                                  PERCENT  UNCOVERED LINES   
+───────────────────────────────────────  ───────  ──────────────────
+SDO_Tool_SalesforceRewindTriggerHandler  7%       6,8,9,10,13,...   
+MathRandomFunction                       100%                       
+SDO_Service_CaseClassificationHelper     21%      24,25,26,27,28,...
+ApiBase                                  92%      9,10,11           
+CodeLogger                               42%      5,6,9,10,11,...   
+LogsDTO                                  7%       17,18,19,20,21,...
+ReclameAquiApiBase                       100%                       
+ReclameAquiGetTicketsApi                 100%                       
+ReclameAquiTicketsDTO                    100%                       
+ReclameAquiTicketsService                100%                       
+ReclameAquiTicketsIntegracaoFinalizer    100%                       
+ReclameAquiTicketsIntegracaoQueueable    100%                       
+ReclameAquiTicketsIntegracaoSchedule     100%                       
+ReclameAquiMultipartApiBase              100%                       
+ReclameAquiPostMensagemPrivadaApi        100%                       
+ReclameAquiPostPedidoAvaliacaoApi        100%                       
+ReclameAquiPostRespostaPublicaApi        100%                       
+ReclameAquiResponderCaseAction           100%                       
+ReclameAquiRespostaService               100%                       
+SDO_Tool_SalesforceRewind_Case           100%                       
+
+
+=== Test Setup Time by Test Class for Run 707bm00001bakWS
+TEST SETUP METHOD NAME                        SETUP TIME
+────────────────────────────────────────────  ──────────
+ReclameAquiTicketsServiceTest.setup           7537      
+ReclameAquiTicketsIntegracaoTest.montarDados  2515      
+ReclameAquiRespostaServiceTest.montarDados    6736      
+
+
+=== Test Summary
+NAME                 VALUE                            
+───────────────────  ─────────────────────────────────
+Outcome              Passed                           
+Tests Ran            58                               
+Pass Rate            100%                             
+Fail Rate            0%                               
+Skip Rate            0%                               
+Test Run Id          707bm00001bakWS                  
+Test Setup Time      16788 ms                         
+Test Execution Time  15558 ms                         
+Test Total Time      32346 ms                         
+Org Id               00Dbm00000nAZreEAG               
+Username             arlen.ortiz@codeart.solutions.sdo
+Org Wide Coverage    2%                               

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CA_AtivoRA__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Campo active da RA API. Falso quando a reclamação foi migrada para outra empresa.</description>
+    <externalId>false</externalId>
+    <label>Ativo no RA</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

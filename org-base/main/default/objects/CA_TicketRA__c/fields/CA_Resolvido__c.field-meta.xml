@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CA_Resolvido__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Campo resolved_issue da RA API: o consumidor considerou o problema resolvido na avaliação.</description>
+    <externalId>false</externalId>
+    <label>Resolvido</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

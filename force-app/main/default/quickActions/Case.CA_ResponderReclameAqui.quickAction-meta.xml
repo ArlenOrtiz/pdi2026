@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Abre o Screen Flow CA_Case_ResponderReclameAqui para responder o ticket do Reclame Aqui ligado ao caso.</description>
+    <flowDefinition>CA_Case_ResponderReclameAqui</flowDefinition>
+    <label>Responder no Reclame Aqui</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

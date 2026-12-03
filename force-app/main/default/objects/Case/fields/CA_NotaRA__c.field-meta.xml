@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CA_NotaRA__c</fullName>
+    <description>Nota de 0 a 10 dada pelo consumidor (rating). Vazio enquanto não avaliado.</description>
+    <externalId>false</externalId>
+    <label>Nota RA</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

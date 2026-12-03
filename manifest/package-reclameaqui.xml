@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Integração Reclame Aqui - SDO (empresa que consome a RA API e guarda os tickets em Case).
+    Deploy: sf project deploy start -x manifest/package-reclameaqui.xml -o sdo
+    Pré-requisito na org: External Credential CA_OrgBase (vem do manifest/package.xml de Empreendimentos)
+    e o pacote CodeLogger instalado.
+-->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>ReclameAquiApiBase</members>
+        <members>ReclameAquiGetTicketsApi</members>
+        <members>ReclameAquiGetTicketsApiMocks</members>
+        <members>ReclameAquiGetTicketsApiTest</members>
+        <members>ReclameAquiMultipartApiBase</members>
+        <members>ReclameAquiPostApiMocks</members>
+        <members>ReclameAquiPostApiTest</members>
+        <members>ReclameAquiPostMensagemPrivadaApi</members>
+        <members>ReclameAquiPostPedidoAvaliacaoApi</members>
+        <members>ReclameAquiPostRespostaPublicaApi</members>
+        <members>ReclameAquiResponderCaseAction</members>
+        <members>ReclameAquiRespostaService</members>
+        <members>ReclameAquiRespostaServiceTest</members>
+        <members>ReclameAquiTestFactory</members>
+        <members>ReclameAquiTicketsDTO</members>
+        <members>ReclameAquiTicketsDTOTest</members>
+        <members>ReclameAquiTicketsFinalizerTest</members>
+        <members>ReclameAquiTicketsIntegracaoFinalizer</members>
+        <members>ReclameAquiTicketsIntegracaoQueueable</members>
+        <members>ReclameAquiTicketsIntegracaoSchedule</members>
+        <members>ReclameAquiTicketsIntegracaoTest</members>
+        <members>ReclameAquiTicketsService</members>
+        <members>ReclameAquiTicketsServiceTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Case.CA_AtivoRA__c</members>
+        <members>Case.CA_IdPublicoRA__c</members>
+        <members>Case.CA_IdTicketRA__c</members>
+        <members>Case.CA_NotaRA__c</members>
+        <members>Case.CA_PodeSolicitarAvaliacaoRA__c</members>
+        <members>Case.CA_ResolvidoRA__c</members>
+        <members>Case.CA_StatusRA__c</members>
+        <members>Case.CA_UltimaModificacaoRA__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>CA_ReclameAquiTipoConteudoEscrita</members>
+        <name>CustomLabel</name>
+    </types>
+    <types>
+        <members>CA_Case_ResponderReclameAqui</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <!-- Layout da SDO onde fica o botão "Responder no Reclame Aqui". Em outra org, use o layout dela -->
+        <members>Case-SDO - Case</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>CA_ReclameAqui</members>
+        <name>NamedCredential</name>
+    </types>
+    <types>
+        <members>CA_IntegracaoReclameAqui</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Case.CA_ResponderReclameAqui</members>
+        <name>QuickAction</name>
+    </types>
+    <version>67.0</version>
+</Package>

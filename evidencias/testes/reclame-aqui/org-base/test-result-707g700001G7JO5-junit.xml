@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="force.apex" timestamp="2026-12-02T19:28:20.000Z" hostname="https://co1793791688009.my.salesforce.com" tests="32" failures="0"  errors="0"  time="5.67">
+        <properties>
+            <property name="outcome" value="Successful"/>
+            <property name="testsRan" value="32"/>
+            <property name="passing" value="32"/>
+            <property name="failing" value="0"/>
+            <property name="skipped" value="0"/>
+            <property name="passRate" value="100%"/>
+            <property name="failRate" value="0%"/>
+            <property name="testStartTime" value="Wed Dec 02 2026 16:28:20"/>
+            <property name="testSetupTimeInMs" value="882"/>
+            <property name="testExecutionTime" value="5.67 s"/>
+            <property name="testTotalTime" value="6.55 s"/>
+            <property name="commandTime" value="0.25 s"/>
+            <property name="hostname" value="https://co1793791688009.my.salesforce.com"/>
+            <property name="orgId" value="00Dg700000P6dxxEAB"/>
+            <property name="username" value="arlen.ortiz@codeart.solutions.base"/>
+            <property name="testRunId" value="707g700001G7JO5"/>
+            <property name="userId" value="005g700000GT5eEAAT"/>
+            <property name="coveredLines" value="296"/>
+            <property name="testRunCoverage" value="100%"/>
+            <property name="orgWideCoverage" value="1%"/>
+        </properties>
+        <testcase name="deveAceitarBoundaryEntreAspasEComCaracteresDeRegex" classname="RaMultipartParserTest" time="0.09">
+        </testcase>
+        <testcase name="deveLerOsCamposDoCorpoMultipart" classname="RaMultipartParserTest" time="0.01">
+        </testcase>
+        <testcase name="naoDeveLerNadaSemBoundaryNoContentType" classname="RaMultipartParserTest" time="0.01">
+        </testcase>
+        <testcase name="naoDeveLerNadaSemCorpo" classname="RaMultipartParserTest" time="0.01">
+        </testcase>
+        <testcase name="deveEnviarMensagemPrivadaDepoisDaRespostaPublica" classname="RaTicketsEscritaRestTest" time="0.20">
+        </testcase>
+        <testcase name="deveExigirIdEMensagem" classname="RaTicketsEscritaRestTest" time="0.03">
+        </testcase>
+        <testcase name="deveRegistrarRespostaPublicaEMarcarComoRespondido" classname="RaTicketsEscritaRestTest" time="0.10">
+        </testcase>
+        <testcase name="deveRetornar404ParaTicketInexistente" classname="RaTicketsEscritaRestTest" time="0.01">
+        </testcase>
+        <testcase name="deveRetornar409ParaTicketInativo" classname="RaTicketsEscritaRestTest" time="0.05">
+        </testcase>
+        <testcase name="deveSolicitarAvaliacaoUmaUnicaVez" classname="RaTicketsEscritaRestTest" time="0.09">
+        </testcase>
+        <testcase name="deveTratarMaiusculasComoMensagemDiferente" classname="RaTicketsEscritaRestTest" time="0.12">
+        </testcase>
+        <testcase name="naoDeveAceitarMensagemRepetidaEmMenosDe15Minutos" classname="RaTicketsEscritaRestTest" time="0.08">
+        </testcase>
+        <testcase name="naoDeveEnviarMensagemPrivadaAntesDaRespostaPublica" classname="RaTicketsEscritaRestTest" time="0.01">
+        </testcase>
+        <testcase name="naoDeveSolicitarAvaliacaoDeTicketNaoRespondido" classname="RaTicketsEscritaRestTest" time="0.01">
+        </testcase>
+        <testcase name="deveCriarManifestacaoAoAbrirTicket" classname="TicketRATriggerHandlerTest" time="0.58">
+        </testcase>
+        <testcase name="deveManterStatusEmMensagemPrivada" classname="TicketRATriggerHandlerTest" time="0.20">
+        </testcase>
+        <testcase name="deveMarcarAvaliadoNaoResolvido" classname="TicketRATriggerHandlerTest" time="0.11">
+        </testcase>
+        <testcase name="deveMarcarAvaliadoResolvido" classname="TicketRATriggerHandlerTest" time="0.11">
+        </testcase>
+        <testcase name="deveMarcarReplicaDaEmpresaAposReplicaDoConsumidor" classname="TicketRATriggerHandlerTest" time="0.25">
+        </testcase>
+        <testcase name="deveMarcarRespondidoAoRespostaPublica" classname="TicketRATriggerHandlerTest" time="0.21">
+        </testcase>
+        <testcase name="deveProcessarEmLote" classname="TicketRATriggerHandlerTest" time="2.60">
+        </testcase>
+        <testcase name="deveAceitarOsFormatosDeDataDaDocumentacao" classname="RaTicketsRestTest" time="0.30">
+        </testcase>
+        <testcase name="deveDevolver400ParaParametrosInvalidos" classname="RaTicketsRestTest" time="0.02">
+        </testcase>
+        <testcase name="deveFiltrarPorDataMinima" classname="RaTicketsRestTest" time="0.06">
+        </testcase>
+        <testcase name="deveLimitarOTamanhoMaximo" classname="RaTicketsRestTest" time="0.05">
+        </testcase>
+        <testcase name="deveOrdenarEmAscEDesc" classname="RaTicketsRestTest" time="0.06">
+        </testcase>
+        <testcase name="devePaginar" classname="RaTicketsRestTest" time="0.06">
+        </testcase>
+        <testcase name="deveRejeitarPaginaAlemDoLimite" classname="RaTicketsRestTest" time="0.01">
+        </testcase>
+        <testcase name="deveRetornarAvaliacaoDoConsumidor" classname="RaTicketsRestTest" time="0.17">
+        </testcase>
+        <testcase name="deveRetornarEstruturaDataEMeta" classname="RaTicketsRestTest" time="0.03">
+        </testcase>
+    </testsuite>
+</testsuites>

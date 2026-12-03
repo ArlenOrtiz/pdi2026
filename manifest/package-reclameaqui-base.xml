@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Integração Reclame Aqui - Org Base (simulador da RA API: tickets, interações e endpoints Apex REST).
+    Deploy: sf project deploy start -x manifest/package-reclameaqui-base.xml -o pdi-base
+    O usuário de integração usado pelo client credentials precisa do permission set CA_SimuladorReclameAqui.
+-->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>InteracaoRATriggerHandler</members>
+        <members>RaAvaliacaoRest</members>
+        <members>RaMensagemPrivadaRest</members>
+        <members>RaMensagemPublicaRest</members>
+        <members>RaMultipartParser</members>
+        <members>RaMultipartParserTest</members>
+        <members>RaRestResposta</members>
+        <members>RaTicketsEscritaRestTest</members>
+        <members>RaTicketsEscritaService</members>
+        <members>RaTicketsRest</members>
+        <members>RaTicketsRestTest</members>
+        <members>RaTicketsService</members>
+        <members>TicketRATriggerHandler</members>
+        <members>TicketRATriggerHandlerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>InteracaoRATrigger</members>
+        <members>TicketRATrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>CA_InteracaoRA__c.CA_Mensagem__c</members>
+        <members>CA_InteracaoRA__c.CA_Ticket__c</members>
+        <members>CA_InteracaoRA__c.CA_Tipo__c</members>
+        <members>CA_TicketRA__c.CA_Ativo__c</members>
+        <members>CA_TicketRA__c.CA_DataUltimaModificacao__c</members>
+        <members>CA_TicketRA__c.CA_Descricao__c</members>
+        <members>CA_TicketRA__c.CA_EmailConsumidor__c</members>
+        <members>CA_TicketRA__c.CA_NomeConsumidor__c</members>
+        <members>CA_TicketRA__c.CA_Nota__c</members>
+        <members>CA_TicketRA__c.CA_PodeSolicitarAvaliacao__c</members>
+        <members>CA_TicketRA__c.CA_Resolvido__c</members>
+        <members>CA_TicketRA__c.CA_Status__c</members>
+        <members>CA_TicketRA__c.CA_Titulo__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>CA_InteracaoRA__c</members>
+        <members>CA_TicketRA__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>CA_TicketRA__c</members>
+        <name>CustomTab</name>
+    </types>
+    <types>
+        <members>CA_SimuladorReclameAqui</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>67.0</version>
+</Package>

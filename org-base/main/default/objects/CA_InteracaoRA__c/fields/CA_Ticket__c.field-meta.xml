@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CA_Ticket__c</fullName>
+    <description>Ticket ao qual a interação pertence.</description>
+    <label>Ticket</label>
+    <referenceTo>CA_TicketRA__c</referenceTo>
+    <relationshipLabel>Interações</relationshipLabel>
+    <relationshipName>Interacoes</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

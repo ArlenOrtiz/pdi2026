@@ -1,0 +1,715 @@
+﻿{
+  "status": 0,
+  "result": {
+    "checkOnly": true,
+    "completedDate": "2026-12-02T19:27:20.000Z",
+    "createdBy": "005g700000GT5eE",
+    "createdByName": "Arlen Ortiz Lanzarin",
+    "createdDate": "2026-12-02T19:26:50.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_InteracaoRA__c.object",
+          "fullName": "CA_InteracaoRA__c.CA_Ticket__c",
+          "id": "00Ng700001YInvpEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_InteracaoRA__c.object",
+          "fullName": "CA_InteracaoRA__c.CA_Mensagem__c",
+          "id": "00Ng700001YInvqEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_InteracaoRA__c.object",
+          "fullName": "CA_InteracaoRA__c.CA_Tipo__c",
+          "id": "00Ng700001YInvrEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_Ativo__c",
+          "id": "00Ng700001YInvsEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_DataUltimaModificacao__c",
+          "id": "00Ng700001YInvtEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_Descricao__c",
+          "id": "00Ng700001YInvuEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_EmailConsumidor__c",
+          "id": "00Ng700001YInvvEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_NomeConsumidor__c",
+          "id": "00Ng700001YInvwEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_Nota__c",
+          "id": "00Ng700001YInvxEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_PodeSolicitarAvaliacao__c",
+          "id": "00Ng700001YInvyEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_Resolvido__c",
+          "id": "00Ng700001YInvzEAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_Status__c",
+          "id": "00Ng700001YInw0EAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:09.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c.CA_Titulo__c",
+          "id": "00Ng700001YInw1EAD",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/InteracaoRATriggerHandler.cls",
+          "fullName": "InteracaoRATriggerHandler",
+          "id": "01pg700000FVH1dAAH",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaAvaliacaoRest.cls",
+          "fullName": "RaAvaliacaoRest",
+          "id": "01pg700000Fr2JBAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaMensagemPrivadaRest.cls",
+          "fullName": "RaMensagemPrivadaRest",
+          "id": "01pg700000Fr2JCAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaMensagemPublicaRest.cls",
+          "fullName": "RaMensagemPublicaRest",
+          "id": "01pg700000Fr2JDAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaMultipartParser.cls",
+          "fullName": "RaMultipartParser",
+          "id": "01pg700000Fr2JEAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaMultipartParserTest.cls",
+          "fullName": "RaMultipartParserTest",
+          "id": "01pg700000Fr4WHAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaRestResposta.cls",
+          "fullName": "RaRestResposta",
+          "id": "01pg700000Fr2JFAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaTicketsEscritaRestTest.cls",
+          "fullName": "RaTicketsEscritaRestTest",
+          "id": "01pg700000Fr4WIAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaTicketsEscritaService.cls",
+          "fullName": "RaTicketsEscritaService",
+          "id": "01pg700000Fr2JGAAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaTicketsRest.cls",
+          "fullName": "RaTicketsRest",
+          "id": "01pg700000FVcDFAA1",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaTicketsRestTest.cls",
+          "fullName": "RaTicketsRestTest",
+          "id": "01pg700000FVcDGAA1",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/RaTicketsService.cls",
+          "fullName": "RaTicketsService",
+          "id": "01pg700000FVcDHAA1",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/TicketRATriggerHandler.cls",
+          "fullName": "TicketRATriggerHandler",
+          "id": "01pg700000FVH1eAAH",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexClass",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:14.000Z",
+          "deleted": false,
+          "fileName": "classes/TicketRATriggerHandlerTest.cls",
+          "fullName": "TicketRATriggerHandlerTest",
+          "id": "01pg700000FVH1fAAH",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexTrigger",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:17.000Z",
+          "deleted": false,
+          "fileName": "triggers/InteracaoRATrigger.trigger",
+          "fullName": "InteracaoRATrigger",
+          "id": "01qg7000002ViJlAAK",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ApexTrigger",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:17.000Z",
+          "deleted": false,
+          "fileName": "triggers/TicketRATrigger.trigger",
+          "fullName": "TicketRATrigger",
+          "id": "01qg7000002ViJmAAK",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:19.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_InteracaoRA__c.object",
+          "fullName": "CA_InteracaoRA__c",
+          "id": "01Ig70000064OzZEAU",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:19.000Z",
+          "deleted": false,
+          "fileName": "objects/CA_TicketRA__c.object",
+          "fullName": "CA_TicketRA__c",
+          "id": "01Ig70000064OzaEAE",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomTab",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:19.000Z",
+          "deleted": false,
+          "fileName": "tabs/CA_TicketRA__c.tab",
+          "fullName": "CA_TicketRA__c",
+          "id": "01rg700001d6B6kAAE",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:19.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/CA_SimuladorReclameAqui.permissionset",
+          "fullName": "CA_SimuladorReclameAqui",
+          "id": "0PSg700000GcZoLGAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-02T19:27:19.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afg700000MGiLPCA1",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-02T19:27:20.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 33,
+    "numberComponentsTotal": 33,
+    "numberFiles": "42",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-02T19:26:50.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 26267,
+    "files": [
+      {
+        "fullName": "InteracaoRATriggerHandler",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\InteracaoRATriggerHandler.cls"
+      },
+      {
+        "fullName": "InteracaoRATriggerHandler",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\InteracaoRATriggerHandler.cls-meta.xml"
+      },
+      {
+        "fullName": "RaAvaliacaoRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaAvaliacaoRest.cls"
+      },
+      {
+        "fullName": "RaAvaliacaoRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaAvaliacaoRest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaMensagemPrivadaRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMensagemPrivadaRest.cls"
+      },
+      {
+        "fullName": "RaMensagemPrivadaRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMensagemPrivadaRest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaMensagemPublicaRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMensagemPublicaRest.cls"
+      },
+      {
+        "fullName": "RaMensagemPublicaRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMensagemPublicaRest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaMultipartParser",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMultipartParser.cls"
+      },
+      {
+        "fullName": "RaMultipartParser",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMultipartParser.cls-meta.xml"
+      },
+      {
+        "fullName": "RaMultipartParserTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMultipartParserTest.cls"
+      },
+      {
+        "fullName": "RaMultipartParserTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaMultipartParserTest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaRestResposta",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaRestResposta.cls"
+      },
+      {
+        "fullName": "RaRestResposta",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaRestResposta.cls-meta.xml"
+      },
+      {
+        "fullName": "RaTicketsEscritaRestTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsEscritaRestTest.cls"
+      },
+      {
+        "fullName": "RaTicketsEscritaRestTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsEscritaRestTest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaTicketsEscritaService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsEscritaService.cls"
+      },
+      {
+        "fullName": "RaTicketsEscritaService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsEscritaService.cls-meta.xml"
+      },
+      {
+        "fullName": "RaTicketsRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsRest.cls"
+      },
+      {
+        "fullName": "RaTicketsRest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsRest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaTicketsRestTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsRestTest.cls"
+      },
+      {
+        "fullName": "RaTicketsRestTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsRestTest.cls-meta.xml"
+      },
+      {
+        "fullName": "RaTicketsService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsService.cls"
+      },
+      {
+        "fullName": "RaTicketsService",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\RaTicketsService.cls-meta.xml"
+      },
+      {
+        "fullName": "TicketRATriggerHandler",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\TicketRATriggerHandler.cls"
+      },
+      {
+        "fullName": "TicketRATriggerHandler",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\TicketRATriggerHandler.cls-meta.xml"
+      },
+      {
+        "fullName": "TicketRATriggerHandlerTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\TicketRATriggerHandlerTest.cls"
+      },
+      {
+        "fullName": "TicketRATriggerHandlerTest",
+        "type": "ApexClass",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\classes\\TicketRATriggerHandlerTest.cls-meta.xml"
+      },
+      {
+        "fullName": "InteracaoRATrigger",
+        "type": "ApexTrigger",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\triggers\\InteracaoRATrigger.trigger"
+      },
+      {
+        "fullName": "InteracaoRATrigger",
+        "type": "ApexTrigger",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\triggers\\InteracaoRATrigger.trigger-meta.xml"
+      },
+      {
+        "fullName": "TicketRATrigger",
+        "type": "ApexTrigger",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\triggers\\TicketRATrigger.trigger"
+      },
+      {
+        "fullName": "TicketRATrigger",
+        "type": "ApexTrigger",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\triggers\\TicketRATrigger.trigger-meta.xml"
+      },
+      {
+        "fullName": "CA_InteracaoRA__c.CA_Mensagem__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_InteracaoRA__c\\fields\\CA_Mensagem__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_InteracaoRA__c.CA_Ticket__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_InteracaoRA__c\\fields\\CA_Ticket__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_InteracaoRA__c.CA_Tipo__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_InteracaoRA__c\\fields\\CA_Tipo__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_Ativo__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_Ativo__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_DataUltimaModificacao__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_DataUltimaModificacao__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_Descricao__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_Descricao__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_EmailConsumidor__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_EmailConsumidor__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_NomeConsumidor__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_NomeConsumidor__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_Nota__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_Nota__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_PodeSolicitarAvaliacao__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_PodeSolicitarAvaliacao__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_Resolvido__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_Resolvido__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c.CA_Titulo__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\fields\\CA_Titulo__c.field-meta.xml"
+      },
+      {
+        "fullName": "CA_InteracaoRA__c",
+        "type": "CustomObject",
+        "state": "Changed",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_InteracaoRA__c\\CA_InteracaoRA__c.object-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c",
+        "type": "CustomObject",
+        "state": "Changed",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\objects\\CA_TicketRA__c\\CA_TicketRA__c.object-meta.xml"
+      },
+      {
+        "fullName": "CA_TicketRA__c",
+        "type": "CustomTab",
+        "state": "Changed",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\tabs\\CA_TicketRA__c.tab-meta.xml"
+      },
+      {
+        "fullName": "CA_SimuladorReclameAqui",
+        "type": "PermissionSet",
+        "state": "Changed",
+        "filePath": "C:\\Users\\CODE0018\\Desktop\\Salesforce\\PDI 2026\\PDI Nico\\org-base\\main\\default\\permissionsets\\CA_SimuladorReclameAqui.permissionset-meta.xml"
+      }
+    ],
+    "zipFileCount": 37,
+    "deployUrl": "https://co1793791688009.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afg700000MGiLPCA1%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

@@ -1,0 +1,74 @@
+=== Test Results
+TEST NAME                                                                     OUTCOME  MESSAGE  RUNTIME (MS)
+────────────────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+RaMultipartParserTest.deveAceitarBoundaryEntreAspasEComCaracteresDeRegex      Pass              93          
+RaMultipartParserTest.deveLerOsCamposDoCorpoMultipart                         Pass              9           
+RaMultipartParserTest.naoDeveLerNadaSemBoundaryNoContentType                  Pass              6           
+RaMultipartParserTest.naoDeveLerNadaSemCorpo                                  Pass              7           
+RaTicketsEscritaRestTest.deveEnviarMensagemPrivadaDepoisDaRespostaPublica     Pass              201         
+RaTicketsEscritaRestTest.deveExigirIdEMensagem                                Pass              29          
+RaTicketsEscritaRestTest.deveRegistrarRespostaPublicaEMarcarComoRespondido    Pass              95          
+RaTicketsEscritaRestTest.deveRetornar404ParaTicketInexistente                 Pass              14          
+RaTicketsEscritaRestTest.deveRetornar409ParaTicketInativo                     Pass              49          
+RaTicketsEscritaRestTest.deveSolicitarAvaliacaoUmaUnicaVez                    Pass              94          
+RaTicketsEscritaRestTest.deveTratarMaiusculasComoMensagemDiferente            Pass              123         
+RaTicketsEscritaRestTest.naoDeveAceitarMensagemRepetidaEmMenosDe15Minutos     Pass              84          
+RaTicketsEscritaRestTest.naoDeveEnviarMensagemPrivadaAntesDaRespostaPublica   Pass              13          
+RaTicketsEscritaRestTest.naoDeveSolicitarAvaliacaoDeTicketNaoRespondido       Pass              13          
+TicketRATriggerHandlerTest.deveCriarManifestacaoAoAbrirTicket                 Pass              583         
+TicketRATriggerHandlerTest.deveManterStatusEmMensagemPrivada                  Pass              204         
+TicketRATriggerHandlerTest.deveMarcarAvaliadoNaoResolvido                     Pass              109         
+TicketRATriggerHandlerTest.deveMarcarAvaliadoResolvido                        Pass              113         
+TicketRATriggerHandlerTest.deveMarcarReplicaDaEmpresaAposReplicaDoConsumidor  Pass              246         
+TicketRATriggerHandlerTest.deveMarcarRespondidoAoRespostaPublica              Pass              207         
+TicketRATriggerHandlerTest.deveProcessarEmLote                                Pass              2604        
+RaTicketsRestTest.deveAceitarOsFormatosDeDataDaDocumentacao                   Pass              299         
+RaTicketsRestTest.deveDevolver400ParaParametrosInvalidos                      Pass              21          
+RaTicketsRestTest.deveFiltrarPorDataMinima                                    Pass              63          
+RaTicketsRestTest.deveLimitarOTamanhoMaximo                                   Pass              51          
+RaTicketsRestTest.deveOrdenarEmAscEDesc                                       Pass              63          
+RaTicketsRestTest.devePaginar                                                 Pass              64          
+RaTicketsRestTest.deveRejeitarPaginaAlemDoLimite                              Pass              11          
+RaTicketsRestTest.deveRetornarAvaliacaoDoConsumidor                           Pass              166         
+RaTicketsRestTest.deveRetornarEstruturaDataEMeta                              Pass              32          
+
+
+=== Apex Code Coverage by Class
+CLASSES                    PERCENT  UNCOVERED LINES
+─────────────────────────  ───────  ───────────────
+InteracaoRATriggerHandler  100%                    
+TicketRATriggerHandler     97%      29             
+RaTicketsRest              100%                    
+RaTicketsService           100%                    
+RaAvaliacaoRest            100%                    
+RaMensagemPrivadaRest      100%                    
+RaMensagemPublicaRest      100%                    
+RaMultipartParser          100%                    
+RaRestResposta             100%                    
+RaTicketsEscritaService    100%                    
+InteracaoRATrigger         100%                    
+TicketRATrigger            100%                    
+
+
+=== Test Setup Time by Test Class for Run 707g700001G7JO5
+TEST SETUP METHOD NAME               SETUP TIME
+───────────────────────────────────  ──────────
+RaTicketsEscritaRestTest.criarDados  331       
+RaTicketsRestTest.criarDados         551       
+
+
+=== Test Summary
+NAME                 VALUE                             
+───────────────────  ──────────────────────────────────
+Outcome              Passed                            
+Tests Ran            32                                
+Pass Rate            100%                              
+Fail Rate            0%                                
+Skip Rate            0%                                
+Test Run Id          707g700001G7JO5                   
+Test Setup Time      882 ms                            
+Test Execution Time  5666 ms                           
+Test Total Time      6548 ms                           
+Org Id               00Dg700000P6dxxEAB                
+Username             arlen.ortiz@codeart.solutions.base
+Org Wide Coverage    1%                                

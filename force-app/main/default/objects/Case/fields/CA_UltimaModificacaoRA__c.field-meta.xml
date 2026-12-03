@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CA_UltimaModificacaoRA__c</fullName>
+    <description>last_modification_date do ticket na RA API. O maior valor deste campo é a marca d'água do polling.</description>
+    <externalId>false</externalId>
+    <label>Última Modificação RA</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>
