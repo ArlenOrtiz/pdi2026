@@ -30,8 +30,11 @@ private class OrgOriginEmpreendimentosServiceTest {
     static void deveBuscarTodasAsPaginasDeEmpreendimentosEUnidades() {
         Test.setMock(HttpCalloutMock.class, new OrgOriginGetEmpreendimentosApiMocks.ConsultarPaginadoMock());
 
+        // O startTest libera o callout depois dos dados do @TestSetup
+        Test.startTest();
         List<EmpreendimentosDTO.EmpreendimentoDTO> lista =
             OrgOriginEmpreendimentosService.consultarEmpreendimentos(new OrgOriginGetEmpreendimentosApi());
+        Test.stopTest();
 
         Assert.areEqual(2, lista.size(), 'Deve juntar os empreendimentos das duas páginas');
         Assert.areEqual(3, OrgOriginGetEmpreendimentosApiMocks.chamadasPaginado,
@@ -70,7 +73,12 @@ private class OrgOriginEmpreendimentosServiceTest {
         CA_Empreendimento__c novo = porCodigo.get(EmpreendimentosTestFactory.COD_EMP_NOVO);
         Assert.areEqual(2, novo.Unidades__r.size(), 'As unidades novas devem ser ligadas ao pai pelo código externo');
 
-        Assert.areEqual(0, [SELECT COUNT() FROM CA_Log__c], 'Importação com sucesso não deve gerar log');
+        // IT-561: toda chamada é registrada; no sucesso, sem descrição de erro
+        List<CA_Log__c> logs = [SELECT CA_Type__c, CA_StatusCode__c, CA_ErrorDescription__c FROM CA_Log__c];
+        Assert.areEqual(1, logs.size(), 'Deve haver 1 log por chamada (1 página)');
+        Assert.areEqual(OrgOriginApiBase.SYSTEM_NAME, logs[0].CA_Type__c, 'O log da chamada vem da ApiBase');
+        Assert.areEqual(200, logs[0].CA_StatusCode__c.intValue(), 'Status da chamada no log');
+        Assert.isNull(logs[0].CA_ErrorDescription__c, 'Sucesso não tem descrição de erro');
     }
 
     @IsTest
@@ -89,126 +97,159 @@ private class OrgOriginEmpreendimentosServiceTest {
             WHERE CA_CodigoEmpreendimento__c = :EmpreendimentosTestFactory.COD_EMP_NOVO];
         Assert.areEqual(executor.Id, novo.CreatedById, 'A importação deve rodar com o usuário que agenda o job');
         Assert.areEqual(4, [SELECT COUNT() FROM CA_Unidade__c], 'Com o perfil do executor, todas as unidades devem ser gravadas');
-        Assert.areEqual(0, [SELECT COUNT() FROM CA_Log__c], 'Com o perfil do executor, a importação não deve falhar');
+        assertSemFalhaNoLog();
     }
 
-    // ===== Falhas na busca: nada gravado, 1 log =====
+    // ===== Falhas na busca: nada gravado, motivo no log =====
 
     @IsTest
     static void naoDeveGravarQuandoNaoAutorizado() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarNaoAutorizadoMock());
-        assertDadosIntactosComUmLog();
+        executar(new OrgOriginGetEmpreendimentosApiMocks.ConsultarNaoAutorizadoMock());
+        assertDadosIntactos(1);
 
-        // O log aproveita os dados da chamada montados pela ApiBase
-        CA_Log__c log = [SELECT CA_Detail__c, CA_StatusCode__c, CA_Endpoint__c FROM CA_Log__c];
-        Assert.isTrue(log.CA_Detail__c.startsWith(ApiBase.FALHA_AUTENTICACAO), 'Tipo de falha no log');
+        // O log é o da chamada (montado pela ApiBase) com o motivo acrescentado pelo Service
+        CA_Log__c log = assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_AUTENTICACAO);
         Assert.areEqual(401, log.CA_StatusCode__c.intValue(), 'O status HTTP da chamada deve ir para o log');
-        Assert.isTrue(log.CA_Endpoint__c.startsWith('callout:CA_OrgBase'), 'O endpoint da chamada deve ir para o log');
+        Assert.isTrue(log.CA_Endpoint__c.startsWith(OrgOriginApiBase.NAMED_CREDENTIAL), 'O endpoint da chamada deve ir para o log');
     }
 
     @IsTest
     static void naoDeveGravarQuandoFalharOTokenOAuth() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarTokenInvalidoMock());
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(ApiBase.FALHA_AUTENTICACAO);
+        executar(new OrgOriginGetEmpreendimentosApiMocks.ConsultarTokenInvalidoMock());
+        assertDadosIntactos(1);
+
+        // Sem resposta HTTP, o Service cria o log com a mensagem da exceção e status de falha interna
+        CA_Log__c log = assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_AUTENTICACAO);
+        Assert.isTrue(log.CA_Response__c.contains('OAuth token'), 'A mensagem da exceção deve ir para o log');
+        Assert.areEqual(OrgOriginEmpreendimentosService.STATUS_FALHA_INTERNA, log.CA_StatusCode__c.intValue(),
+            'Sem resposta HTTP, o log usa o status de falha interna');
     }
 
     @IsTest
     static void naoDeveGravarQuandoIndisponivel() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarIndisponivelMock());
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(ApiBase.FALHA_INDISPONIVEL);
+        executar(new OrgOriginGetEmpreendimentosApiMocks.ConsultarIndisponivelMock());
+        assertDadosIntactos(1);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_INDISPONIVEL);
     }
 
     @IsTest
     static void naoDeveGravarQuandoOcorreTimeout() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarExcecaoCalloutMock());
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(ApiBase.FALHA_INDISPONIVEL);
+        executar(new OrgOriginGetEmpreendimentosApiMocks.ConsultarExcecaoCalloutMock());
+        assertDadosIntactos(1);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_INDISPONIVEL);
+    }
+
+    @IsTest
+    static void naoDeveGravarQuandoStatusForRejeitado() {
+        executar(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(400, '[{"errorCode":"MALFORMED_QUERY"}]'));
+        assertDadosIntactos(1);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_REJEITADA);
     }
 
     @IsTest
     static void naoDeveGravarQuandoRespostaInvalida() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarCorpoInvalidoMock());
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
+        // Logs: 1 da chamada (200, sem erro) + 1 da falha (status de falha interna)
+        executar(new OrgOriginGetEmpreendimentosApiMocks.ConsultarCorpoInvalidoMock());
+        assertDadosIntactos(2);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
     }
 
     @IsTest
     static void naoDeveGravarQuandoPaginaDeUnidadesForInvalida() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.RoteadoMock(
+        executar(new OrgOriginGetEmpreendimentosApiMocks.RoteadoMock(
             EmpreendimentosTestFactory.corpoPagina1(),
             new Map<String, String>{
                 EmpreendimentosTestFactory.URL_PAGINA_2 => EmpreendimentosTestFactory.corpoPagina2(),
                 EmpreendimentosTestFactory.URL_UNIDADES_2 => '<html>isto nao e JSON</html>'
             }));
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
+        // 3 chamadas registradas (todas 200) + 1 log da falha
+        assertDadosIntactos(4);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
     }
 
     @IsTest
     static void naoDeveGravarQuandoPaginacaoVierSemProximaUrl() {
         // done = false sem nextRecordsUrl: sem a validação, chamaria "callout:CA_OrgBasenull"
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(200, '{"done":false,"records":[]}'));
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
+        executar(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(200, '{"done":false,"records":[]}'));
+        assertDadosIntactos(2);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
     }
 
     @IsTest
     static void deveRegistrarLogMesmoComRespostaMuitoGrande() {
-        // 200 mil caracteres não-JSON: gera RESPOSTA_INVALIDA com o corpo inteiro no log
-        String corpoGrande = 'x'.repeat(200000);
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(200, corpoGrande));
+        // 200 mil caracteres não-JSON: o CodeLogger corta a resposta no tamanho do campo
+        executar(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(200, 'x'.repeat(200000)));
+        assertDadosIntactos(2);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_RESPOSTA_INVALIDA);
 
-        assertDadosIntactosComUmLog();
-        CA_Log__c log = [SELECT CA_Response__c FROM CA_Log__c];
-        Assert.isTrue(log.CA_Response__c.length() <= CA_Log__c.CA_Response__c.getDescribe().getLength(),
-            'O corpo deve ser truncado no tamanho do campo');
+        // A resposta gigante fica no log da chamada (200), cortada pelo CodeLogger
+        CA_Log__c chamada = [SELECT CA_Response__c FROM CA_Log__c WHERE CA_StatusCode__c = 200];
+        Assert.isTrue(chamada.CA_Response__c.length() <= CA_Log__c.CA_Response__c.getDescribe().getLength(),
+            'A resposta deve caber no campo');
     }
 
-    // ===== Falhas na gravação: rollback total, 1 log =====
+    // ===== Falhas na gravação: rollback total, motivo no log =====
 
     @IsTest
     static void deveDesfazerTudoQuandoGravacaoDasUnidadesFalha() {
-        // Empreendimentos gravam com sucesso, unidades falham: o rollback deve desfazer os dois
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarUnidadeInvalidaMock());
-        assertDadosIntactosComUmLog();
-        assertTipoDoLog(OrgOriginEmpreendimentosService.TIPO_GRAVACAO);
+        // Empreendimentos gravam, unidades falham: o rollback desfaz os dois.
+        // Logs: 1 da chamada (que deu certo) + 1 da gravação
+        executar(new OrgOriginGetEmpreendimentosApiMocks.ConsultarUnidadeInvalidaMock());
+        assertDadosIntactos(2);
+        assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_GRAVACAO);
     }
 
     @IsTest
     static void deveListarNoLogTodasAsUnidadesComProblemaPeloCodigo() {
-        executarComFalha(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(200,
+        executar(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(200,
             EmpreendimentosTestFactory.corpoDuasUnidadesComStatusInvalido()));
+        assertDadosIntactos(2);
 
-        // Atomicidade preservada: EMP002 foi gravado e desfeito; nada mudou
-        assertDadosIntactosComUmLog();
-
-        String detalhe = [SELECT CA_Detail__c FROM CA_Log__c].CA_Detail__c;
-        Assert.isTrue(detalhe.contains('UN003'), 'O log deve identificar a primeira unidade pelo código');
-        Assert.isTrue(detalhe.contains('UN004'), 'O log deve listar todas as unidades com erro, não só a primeira');
-        Assert.isTrue(detalhe.contains('CA_Status__c'), 'O log deve indicar o campo com problema');
+        String motivo = assertFalhaNoLog(OrgOriginEmpreendimentosService.TIPO_GRAVACAO).CA_ErrorDescription__c;
+        Assert.isTrue(motivo.contains('UN003'), 'O log deve identificar a primeira unidade pelo código');
+        Assert.isTrue(motivo.contains('UN004'), 'O log deve listar todas as unidades com erro, não só a primeira');
+        Assert.isTrue(motivo.contains('CA_Status__c'), 'O log deve indicar o campo com problema');
     }
 
     // ===== Auxiliares =====
-    private static void executarComFalha(HttpCalloutMock mock) {
+    private static void executar(HttpCalloutMock mock) {
         Test.setMock(HttpCalloutMock.class, mock);
         Test.startTest();
         OrgOriginEmpreendimentosService.importar();   // não deve lançar exceção: o Service trata e loga
-        Test.stopTest();                               // executa o Queueable do CodeLogger
+        Test.stopTest();
     }
 
-    private static void assertDadosIntactosComUmLog() {
+    private static void assertDadosIntactos(Integer logsEsperados) {
         // A consulta de 1 linha falha sozinha se houver 0 ou mais de 1 empreendimento
         CA_Empreendimento__c emp = [SELECT Name, CA_DataUltimaIntegracao__c FROM CA_Empreendimento__c];
         Assert.areEqual('Nome Antigo', emp.Name, 'O empreendimento existente não pode ser alterado');
         Assert.isNull(emp.CA_DataUltimaIntegracao__c, 'A data da última integração não pode ser preenchida em falha');
         Assert.areEqual(2, [SELECT COUNT() FROM CA_Unidade__c], 'Nenhuma unidade pode ser criada ou removida');
-        Assert.areEqual(1, [SELECT COUNT() FROM CA_Log__c], 'A falha deve gerar exatamente 1 log');
+        Assert.areEqual(logsEsperados, [SELECT COUNT() FROM CA_Log__c], 'Quantidade de logs incorreta');
     }
 
-    private static void assertTipoDoLog(String tipoEsperado) {
-        String detalhe = [SELECT CA_Detail__c FROM CA_Log__c].CA_Detail__c;
-        Assert.isTrue(detalhe.startsWith(tipoEsperado), 'O log deve começar com o tipo ' + tipoEsperado);
+    // CA_ErrorDescription__c é texto longo (não filtrável no WHERE): filtra em Apex
+    private static CA_Log__c assertFalhaNoLog(String tipoEsperado) {
+        List<CA_Log__c> falhas = new List<CA_Log__c>();
+        for (CA_Log__c log : [
+                SELECT CA_ErrorDescription__c, CA_StatusCode__c, CA_Endpoint__c, CA_Response__c
+                FROM CA_Log__c]) {
+            if (log.CA_ErrorDescription__c != null) {
+                falhas.add(log);
+            }
+        }
+        Assert.areEqual(1, falhas.size(), 'Deve haver exatamente 1 log com o motivo da falha');
+        Assert.isTrue(falhas[0].CA_ErrorDescription__c.startsWith(tipoEsperado),
+            'O motivo deve começar com ' + tipoEsperado);
+        // O Log Viewer conta como erro só status fora de 2xx: o log da falha não pode ficar como sucesso
+        Integer status = falhas[0].CA_StatusCode__c.intValue();
+        Assert.isTrue(status < 200 || status >= 300, 'O log da falha deve aparecer no filtro de erros do Log Viewer');
+        return falhas[0];
+    }
+
+    private static void assertSemFalhaNoLog() {
+        for (CA_Log__c log : [SELECT CA_ErrorDescription__c FROM CA_Log__c]) {
+            Assert.isNull(log.CA_ErrorDescription__c, 'Nenhum log deve ter descrição de erro');
+        }
     }
 }

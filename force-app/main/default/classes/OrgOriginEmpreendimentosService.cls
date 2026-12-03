@@ -4,44 +4,60 @@
  */
 public with sharing class OrgOriginEmpreendimentosService {
 
-    // ===== Tipos de falha próprios do Service (os de transporte vêm da ApiBase) =====
+    // ===== Tipos de falha =====
+    public static final String TIPO_AUTENTICACAO = 'AUTENTICACAO';
+    public static final String TIPO_INDISPONIVEL = 'INDISPONIVEL';
+    public static final String TIPO_REJEITADA = 'REJEITADA';
     public static final String TIPO_RESPOSTA_INVALIDA = 'RESPOSTA_INVALIDA';
     public static final String TIPO_GRAVACAO = 'GRAVACAO';
     public static final String TIPO_NAO_TRATADA = 'NAO_TRATADA';
 
-    private static final String LOG_TIPO = 'ERROR';
-    private static final String LOG_METODO = 'OrgOriginEmpreendimentosService.importar';
-    private static final String LOG_ORIGEM = 'Integracao Org Base';
-    private static final String LOG_ENDPOINT = 'callout:CA_OrgBase';
+    private static final Integer HTTP_NAO_AUTORIZADO = 401;
+    private static final Integer HTTP_ERRO_SERVIDOR = 500;
+    // Falha sem resposta HTTP (exceção de callout, resposta inválida, gravação, não tratada).
+    // O Log Viewer do pacote classifica sucesso/erro pelo CA_StatusCode__c (2xx = sucesso):
+    // com status nulo o log não apareceria em nenhum dos dois filtros
+    public static final Integer STATUS_FALHA_INTERNA = 0;
 
-    // Interrompe a busca e leva o motivo (e os dados da chamada) até o importar()
+    // ===== Valores dos logs que o próprio Service monta (mesmo padrão da ApiBase) =====
+    private static final String OBJETO_ORIGEM = 'CA_Empreendimento__c';
+    private static final String DETALHE_LOG = 'Integração de ' + OBJETO_ORIGEM + ' com ' + OrgOriginApiBase.SYSTEM_NAME;
+    private static final String METODO_GET = 'GET';
+    private static final String METODO_UPSERT = 'UPSERT';
+    private static final String METODO_APEX = 'APEX';
+
+    // Interrompe a importação e leva o motivo até o importar()
     private class FalhaIntegracaoException extends Exception {
         public String tipo;
-        public LogsDTO logApi;
+        public String resposta;   // causa técnica, quando a falha não é uma resposta HTTP de erro
+        public String metodo;
 
-        public FalhaIntegracaoException(String tipo, String mensagem, LogsDTO logApi) {
+        public FalhaIntegracaoException(String tipo, String mensagem, String resposta, String metodo) {
             this.setMessage(mensagem);
             this.tipo = tipo;
-            this.logApi = logApi;
+            this.resposta = resposta;
+            this.metodo = metodo;
         }
     }
 
     // ===== Ponto de entrada =====
     public static void importar() {
-        // 1. TODOS os callouts primeiro: nada foi gravado ainda
-        List<EmpreendimentosDTO.EmpreendimentoDTO> dtos;
+        OrgOriginGetEmpreendimentosApi api = new OrgOriginGetEmpreendimentosApi();
+        FalhaIntegracaoException falha;
         try {
-            dtos = consultarEmpreendimentos(new OrgOriginGetEmpreendimentosApi());
+            // 1. TODOS os callouts primeiro; 2. só então grava (com rollback se falhar)
+            gravar(consultarEmpreendimentos(api));
         } catch (FalhaIntegracaoException e) {
-            registrarFalha(e.tipo, e.getMessage(), e.logApi);
-            return;
+            falha = e;
         }
-        gravar(dtos);
+        // 3. Logs por último, depois do rollback: um por chamada (IT-561) + o motivo da falha
+        registrarLogs(api.getLogs(), falha);
     }
 
     // Chamado pelo Finalizer quando o Queue termina com exceção não tratada (ex.: LimitException)
     public static void registrarFalhaNaoTratada(String tipoExcecao, String mensagem) {
-        registrarFalha(TIPO_NAO_TRATADA, tipoExcecao + ': ' + mensagem, null);
+        registrarLogs(new List<LogsDTO>(), new FalhaIntegracaoException(
+            TIPO_NAO_TRATADA, tipoExcecao + ': ' + mensagem, null, METODO_APEX));
     }
 
     // ===== Busca completa: todas as páginas de empreendimentos e de unidades =====
@@ -49,12 +65,12 @@ public with sharing class OrgOriginEmpreendimentosService {
     private static List<EmpreendimentosDTO.EmpreendimentoDTO> consultarEmpreendimentos(OrgOriginGetEmpreendimentosApi api) {
         List<EmpreendimentosDTO.EmpreendimentoDTO> todos = new List<EmpreendimentosDTO.EmpreendimentoDTO>();
 
-        EmpreendimentosDTO.PaginaDTO pagina = lerPagina(api, enviar(api));
+        EmpreendimentosDTO.PaginaDTO pagina = lerPagina(enviar(api));
         todos.addAll(pagina.empreendimentos);
 
         while (!pagina.done) {
             api.irParaProximaPagina(pagina.nextRecordsUrl);
-            pagina = lerPagina(api, enviar(api));
+            pagina = lerPagina(enviar(api));
             todos.addAll(pagina.empreendimentos);
         }
 
@@ -65,63 +81,93 @@ public with sharing class OrgOriginEmpreendimentosService {
     }
 
     private static void completarUnidades(OrgOriginGetEmpreendimentosApi api, EmpreendimentosDTO.EmpreendimentoDTO emp) {
-        validarPaginacao(emp.unidadesDone, emp.unidadesNextRecordsUrl, api);
+        validarPaginacao(emp.unidadesDone, emp.unidadesNextRecordsUrl);
 
         while (!emp.unidadesDone) {
             api.irParaProximaPagina(emp.unidadesNextRecordsUrl);
-            EmpreendimentosDTO.PaginaUnidadesDTO pagina = lerPaginaUnidades(api, enviar(api));
+            EmpreendimentosDTO.PaginaUnidadesDTO pagina = lerPaginaUnidades(enviar(api));
             emp.unidades.addAll(pagina.unidades);
             emp.unidadesDone = pagina.done;
             emp.unidadesNextRecordsUrl = pagina.nextRecordsUrl;
         }
     }
 
-    // Envia pela API; se a chamada falhar, interrompe com o tipo classificado pela ApiBase
+    // ===== Envio e classificação da falha =====
     private static String enviar(OrgOriginGetEmpreendimentosApi api) {
-        api.send(null);
+        try {
+            api.send(OrgOriginGetEmpreendimentosApi.SEM_CORPO);
+        } catch (CalloutException e) {
+            // A ApiBase não trata CalloutException (rede, timeout, token). Com Named Credential,
+            // credencial inválida não gera 401: a plataforma falha ao obter o token e lança a exceção
+            String tipo = e.getMessage().containsIgnoreCase('OAuth token') ? TIPO_AUTENTICACAO : TIPO_INDISPONIVEL;
+            throw new FalhaIntegracaoException(tipo, descrever(tipo, e.getMessage()), e.getMessage(), METODO_GET);
+        }
         if (!api.isSuccess()) {
-            throw new FalhaIntegracaoException(api.getTipoFalha(), api.getMensagemFalha(), api.getUltimoLog());
+            String tipo = classificar(api.getStatusCode());
+            throw new FalhaIntegracaoException(tipo, descrever(tipo, 'HTTP ' + api.getStatusCode()), null, METODO_GET);
         }
         return api.getResponseBody();
     }
 
+    private static String classificar(Integer status) {
+        if (status == HTTP_NAO_AUTORIZADO) {
+            return TIPO_AUTENTICACAO;
+        }
+        if (status >= HTTP_ERRO_SERVIDOR) {
+            return TIPO_INDISPONIVEL;
+        }
+        return TIPO_REJEITADA;
+    }
+
+    private static String descrever(String tipo, String causa) {
+        if (tipo == TIPO_AUTENTICACAO) {
+            return 'Falha de autenticação na ' + OrgOriginApiBase.SYSTEM_NAME + ': ' + causa;
+        }
+        if (tipo == TIPO_INDISPONIVEL) {
+            return OrgOriginApiBase.SYSTEM_NAME + ' indisponível: ' + causa;
+        }
+        return 'Requisição rejeitada pela ' + OrgOriginApiBase.SYSTEM_NAME + ': ' + causa;
+    }
+
     // ===== Parse protegido: conteúdo fora do contrato vira RESPOSTA_INVALIDA =====
-    private static EmpreendimentosDTO.PaginaDTO lerPagina(OrgOriginGetEmpreendimentosApi api, String body) {
+    private static EmpreendimentosDTO.PaginaDTO lerPagina(String body) {
         EmpreendimentosDTO.PaginaDTO pagina;
         try {
             pagina = EmpreendimentosDTO.parse(body);
         } catch (Exception e) {
-            throw respostaInvalida(api);
+            throw respostaInvalida();
         }
-        validarPaginacao(pagina.done, pagina.nextRecordsUrl, api);
+        validarPaginacao(pagina.done, pagina.nextRecordsUrl);
         return pagina;
     }
 
-    private static EmpreendimentosDTO.PaginaUnidadesDTO lerPaginaUnidades(OrgOriginGetEmpreendimentosApi api, String body) {
+    private static EmpreendimentosDTO.PaginaUnidadesDTO lerPaginaUnidades(String body) {
         EmpreendimentosDTO.PaginaUnidadesDTO pagina;
         try {
             pagina = EmpreendimentosDTO.parseUnidades(body);
         } catch (Exception e) {
-            throw respostaInvalida(api);
+            throw respostaInvalida();
         }
-        validarPaginacao(pagina.done, pagina.nextRecordsUrl, api);
+        validarPaginacao(pagina.done, pagina.nextRecordsUrl);
         return pagina;
     }
 
     // Garante que o loop nunca rode com done nulo ou sem URL da próxima página
-    private static void validarPaginacao(Boolean done, String proximaUrl, OrgOriginGetEmpreendimentosApi api) {
+    private static void validarPaginacao(Boolean done, String proximaUrl) {
         if (done == null || (!done && String.isBlank(proximaUrl))) {
-            throw respostaInvalida(api);
+            throw respostaInvalida();
         }
     }
 
-    private static FalhaIntegracaoException respostaInvalida(OrgOriginGetEmpreendimentosApi api) {
-        return new FalhaIntegracaoException(TIPO_RESPOSTA_INVALIDA, 'Resposta inválida da org Base', api.getUltimoLog());
+    // A chamada respondeu 200, então o log dela (com a resposta) já existe na ApiBase
+    private static FalhaIntegracaoException respostaInvalida() {
+        return new FalhaIntegracaoException(TIPO_RESPOSTA_INVALIDA,
+            'Resposta inválida da ' + OrgOriginApiBase.SYSTEM_NAME, null, METODO_GET);
     }
 
     // ===== Gravação atômica =====
     private static void gravar(List<EmpreendimentosDTO.EmpreendimentoDTO> dtos) {
-        // 2. Converter DTO -> sObjects (só memória)
+        // Converter DTO -> sObjects (só memória)
         List<CA_Empreendimento__c> empreendimentos = new List<CA_Empreendimento__c>();
         List<CA_Unidade__c> unidades = new List<CA_Unidade__c>();
         Datetime agora = Datetime.now();
@@ -133,11 +179,11 @@ public with sharing class OrgOriginEmpreendimentosService {
             }
         }
 
-        // 3. Savepoint ANTES do primeiro DML
+        // Savepoint ANTES do primeiro DML
         Savepoint sp = Database.setSavepoint();
 
-        // 4 e 5. Upsert por ID externo com allOrNone = false: devolve o resultado de cada
-        // registro, para logar TODOS os erros com o código. Unidades só se todos os empreendimentos passaram.
+        // Upsert por ID externo com allOrNone = false: devolve o resultado de cada registro,
+        // para logar TODOS os erros com o código. Unidades só se todos os empreendimentos passaram.
         List<String> erros = coletarErros(
             Database.upsert(empreendimentos, CA_Empreendimento__c.CA_CodigoEmpreendimento__c, false),
             empreendimentos, CA_Empreendimento__c.CA_CodigoEmpreendimento__c);
@@ -147,11 +193,12 @@ public with sharing class OrgOriginEmpreendimentosService {
                 unidades, CA_Unidade__c.CA_CodigoUnidade__c));
         }
 
-        // Qualquer erro: desfaz TUDO (atomicidade) e loga a lista completa
+        // Qualquer erro: desfaz TUDO (atomicidade) antes de qualquer log
         if (!erros.isEmpty()) {
             Database.rollback(sp);
-            registrarFalha(TIPO_GRAVACAO,
-                'Falha ao gravar ' + erros.size() + ' registro(s): ' + String.join(erros, ' | '), null);
+            throw new FalhaIntegracaoException(TIPO_GRAVACAO,
+                'Falha ao gravar ' + erros.size() + ' registro(s): ' + String.join(erros, ' | '),
+                null, METODO_UPSERT);
         }
     }
 
@@ -201,28 +248,33 @@ public with sharing class OrgOriginEmpreendimentosService {
         );
     }
 
-    // ===== Único ponto de log por transação (CodeLogger enfileira 1 Queueable) =====
-    // Quando a falha veio da API, aproveita os dados da chamada montados pela ApiBase
-    private static void registrarFalha(String tipo, String mensagem, LogsDTO logApi) {
-        LogsDTO log = logApi != null ? logApi : new LogsDTO();
-        log.type = LOG_TIPO;
-        log.detail = limitar(tipo + ': ' + mensagem, CA_Log__c.CA_Detail__c);
-        log.errorDescription = limitar(mensagem, CA_Log__c.CA_ErrorDescription__c);
-        log.method = limitar(log.method != null ? log.method : LOG_METODO, CA_Log__c.CA_Method__c);
-        log.endpoint = limitar(log.endpoint != null ? log.endpoint : LOG_ENDPOINT, CA_Log__c.CA_Endpoint__c);
-        log.source = limitar(log.source != null ? log.source : LOG_ORIGEM, CA_Log__c.CA_Source__c);
-        log.payload = limitar(log.payload, CA_Log__c.CA_Payload__c);
-        log.response = limitar(log.response, CA_Log__c.CA_Response__c);
-        log.userId = UserInfo.getUserId();
-        CodeLogger.createLog(log);
+    // ===== Logs (IT-561: um por chamada, gravados direto pelo CodeLogger) =====
+    private static void registrarLogs(List<LogsDTO> logsChamadas, FalhaIntegracaoException falha) {
+        List<LogsDTO> logs = new List<LogsDTO>(logsChamadas);
+        if (falha != null) {
+            String motivo = limitar(falha.tipo + ': ' + falha.getMessage(), CA_Log__c.CA_ErrorDescription__c);
+            LogsDTO ultimaChamada = logs.isEmpty() ? null : logs[logs.size() - 1];
+            if (ultimaChamada != null && !isSucessoHttp(ultimaChamada.statusCode)) {
+                // A própria chamada falhou (401, 4xx, 5xx): o log dela já tem endpoint, status e resposta
+                ultimaChamada.errorDescription = motivo;
+            } else {
+                // A falha não é uma resposta HTTP de erro: log próprio, com status de falha interna,
+                // para não marcar como erro uma chamada que deu 200
+                logs.add(CodeLogger.createLogDTO(
+                    OrgOriginApiBase.SYSTEM_NAME, falha.metodo, DETALHE_LOG, OrgOriginApiBase.NAMED_CREDENTIAL,
+                    null, falha.resposta, OBJETO_ORIGEM, STATUS_FALHA_INTERNA, UserInfo.getUserId(), motivo));
+            }
+        }
+        CodeLogger.insertLogsDirectly(logs);
     }
 
-    // Corta o texto no tamanho real do campo (lido da org): um texto grande
-    // faria o insert do log falhar, e o CodeLogger engole esse erro em silêncio
+    // Mesma regra de sucesso da ApiBase e do Log Viewer: 2xx
+    private static Boolean isSucessoHttp(Decimal status) {
+        return status != null && status >= 200 && status < 300;
+    }
+
+    // Corta no tamanho real do campo (lido da org); acima disso o insert do log falharia em silêncio
     private static String limitar(String texto, Schema.SObjectField campo) {
-        if (texto == null) {
-            return null;
-        }
-        return texto.abbreviate(campo.getDescribe().getLength());
+        return texto == null ? null : texto.abbreviate(campo.getDescribe().getLength());
     }
 }

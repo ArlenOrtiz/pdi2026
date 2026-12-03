@@ -4,18 +4,16 @@
  */
 public abstract class OrgOriginApiBase extends ApiBase {
 
+    public static final String NAMED_CREDENTIAL = 'callout:CA_OrgBase';
+    public static final String SYSTEM_NAME = 'Org Base';
     // Versão da REST API da org de origem, centralizada para todas as APIs do sistema
     public static final String API_PATH = '/services/data/v67.0';
 
     protected override String getBaseUrl() {
-        return 'callout:CA_OrgBase';
+        return NAMED_CREDENTIAL;
     }
 
     protected override String getSystemName() {
-        return 'Org Base';
-    }
-
-    protected override Integer getTimeout() {
-        return 60000;
+        return SYSTEM_NAME;
     }
 }

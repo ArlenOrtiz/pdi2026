@@ -21,13 +21,13 @@ private class EmpreendimentosIntegracaoFinalizerTest {
         Test.startTest();
         new EmpreendimentosIntegracaoFinalizer().execute(
             new ContextoFalso(ParentJobResult.UNHANDLED_EXCEPTION, new TypeException('Erro inesperado')));
-        Test.stopTest();   // executa o Queueable do CodeLogger
+        Test.stopTest();
 
-        List<CA_Log__c> logs = [SELECT CA_Detail__c FROM CA_Log__c];
+        List<CA_Log__c> logs = [SELECT CA_ErrorDescription__c, CA_Method__c FROM CA_Log__c];
         Assert.areEqual(1, logs.size(), 'A falha não tratada deve gerar exatamente 1 log');
-        Assert.isTrue(logs[0].CA_Detail__c.startsWith(OrgOriginEmpreendimentosService.TIPO_NAO_TRATADA),
+        Assert.isTrue(logs[0].CA_ErrorDescription__c.startsWith(OrgOriginEmpreendimentosService.TIPO_NAO_TRATADA),
             'O log deve identificar a falha como não tratada');
-        Assert.isTrue(logs[0].CA_Detail__c.contains('Erro inesperado'),
+        Assert.isTrue(logs[0].CA_ErrorDescription__c.contains('Erro inesperado'),
             'O log deve conter a mensagem original da exceção');
     }
 

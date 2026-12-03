@@ -2,24 +2,25 @@
 private class OrgOriginGetEmpreendimentosApiTest {
 
     @IsTest
-    static void deveMontarRequisicaoERegistrarDadosDaChamadaEmCasoDeSucesso() {
+    static void deveEnviarPelaNamedCredentialERegistrarOLogDaChamada() {
         Test.setMock(HttpCalloutMock.class, new OrgOriginGetEmpreendimentosApiMocks.ConsultarSucessoMock());
         OrgOriginGetEmpreendimentosApi api = new OrgOriginGetEmpreendimentosApi();
 
-        api.send(null);
+        api.send(OrgOriginGetEmpreendimentosApi.SEM_CORPO);
 
         Assert.isTrue(api.isSuccess(), 'HTTP 200 deve ser sucesso');
         Assert.areEqual(200, api.getStatusCode(), 'Status HTTP incorreto');
         Assert.isNotNull(api.getResponseBody(), 'O corpo da resposta deve ser exposto');
-        Assert.isNull(api.getTipoFalha(), 'Sucesso não tem tipo de falha');
-        Assert.isNull(api.getMensagemFalha(), 'Sucesso não tem mensagem de falha');
 
         Assert.areEqual(1, api.getLogs().size(), 'Cada chamada deve gerar os dados de 1 log');
-        LogsDTO log = api.getUltimoLog();
+        LogsDTO log = api.getLogs()[0];
+        Assert.areEqual(OrgOriginApiBase.SYSTEM_NAME, log.type, 'O tipo do log é o nome do sistema (padrão IT-561)');
         Assert.areEqual('GET', log.method, 'Método HTTP no log');
-        Assert.isTrue(log.endpoint.startsWith('callout:CA_OrgBase' + OrgOriginApiBase.API_PATH + '/query?q='),
+        Assert.isTrue(log.endpoint.startsWith(OrgOriginApiBase.NAMED_CREDENTIAL + OrgOriginApiBase.API_PATH + '/query?q='),
             'Endpoint = Named Credential (nível 2) + caminho da query (nível 3)');
         Assert.areEqual('CA_Empreendimento__c', log.source, 'Objeto de origem no log');
+        Assert.areEqual(200, log.statusCode.intValue(), 'Status HTTP no log');
+        Assert.isNull(log.errorDescription, 'Chamada com sucesso não tem descrição de erro');
     }
 
     @IsTest
@@ -28,10 +29,10 @@ private class OrgOriginGetEmpreendimentosApiTest {
         OrgOriginGetEmpreendimentosApi api = new OrgOriginGetEmpreendimentosApi();
 
         api.irParaProximaPagina(EmpreendimentosTestFactory.URL_PAGINA_2);
-        api.send(null);
+        api.send(OrgOriginGetEmpreendimentosApi.SEM_CORPO);
 
-        Assert.areEqual('callout:CA_OrgBase' + EmpreendimentosTestFactory.URL_PAGINA_2, api.getUltimoLog().endpoint,
-            'O nextRecordsUrl deve ser usado como caminho, sem nova codificação');
+        Assert.areEqual(OrgOriginApiBase.NAMED_CREDENTIAL + EmpreendimentosTestFactory.URL_PAGINA_2,
+            api.getLogs()[0].endpoint, 'O nextRecordsUrl deve ser usado como caminho, sem nova codificação');
     }
 
     @IsTest
@@ -41,50 +42,36 @@ private class OrgOriginGetEmpreendimentosApiTest {
 
         api.send('{"teste":true}');
 
-        Assert.areEqual('{"teste":true}', api.getUltimoLog().payload, 'O payload enviado deve ir para o log');
+        Assert.areEqual('{"teste":true}', api.getLogs()[0].payload, 'O payload enviado deve ir para o log');
     }
 
     @IsTest
-    static void deveClassificar401ComoAutenticacao() {
-        assertFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarNaoAutorizadoMock(), ApiBase.FALHA_AUTENTICACAO, 401);
-    }
-
-    @IsTest
-    static void deveClassificarFalhaNoTokenComoAutenticacao() {
-        assertFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarTokenInvalidoMock(), ApiBase.FALHA_AUTENTICACAO, null);
-    }
-
-    @IsTest
-    static void deveClassificar503ComoIndisponivel() {
-        assertFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarIndisponivelMock(), ApiBase.FALHA_INDISPONIVEL, 503);
-    }
-
-    @IsTest
-    static void deveClassificarTimeoutComoIndisponivel() {
-        OrgOriginGetEmpreendimentosApi api =
-            assertFalha(new OrgOriginGetEmpreendimentosApiMocks.ConsultarExcecaoCalloutMock(), ApiBase.FALHA_INDISPONIVEL, null);
-        Assert.isTrue(api.getUltimoLog().response.contains('Read timed out'),
-            'Sem resposta HTTP, o log deve guardar a mensagem da exceção');
-    }
-
-    @IsTest
-    static void deveClassificarOutrosStatusComoRejeitada() {
-        assertFalha(new OrgOriginGetEmpreendimentosApiMocks.RespostaMock(400, '[{"errorCode":"MALFORMED_QUERY"}]'),
-            ApiBase.FALHA_REJEITADA, 400);
-    }
-
-    // Envia e garante que a falha foi classificada com o tipo e o status esperados
-    private static OrgOriginGetEmpreendimentosApi assertFalha(HttpCalloutMock mock, String tipoEsperado, Integer statusEsperado) {
-        Test.setMock(HttpCalloutMock.class, mock);
+    static void deveRegistrarOLogMesmoQuandoOStatusForDeErro() {
+        Test.setMock(HttpCalloutMock.class, new OrgOriginGetEmpreendimentosApiMocks.ConsultarNaoAutorizadoMock());
         OrgOriginGetEmpreendimentosApi api = new OrgOriginGetEmpreendimentosApi();
 
-        api.send(null);
+        api.send(OrgOriginGetEmpreendimentosApi.SEM_CORPO);
 
-        Assert.isFalse(api.isSuccess(), 'A chamada não deve ser considerada sucesso');
-        Assert.areEqual(tipoEsperado, api.getTipoFalha(), 'Tipo de falha incorreto');
-        Assert.areEqual(statusEsperado, api.getStatusCode(), 'Status HTTP incorreto');
-        Assert.isTrue(api.getMensagemFalha().contains('Org Base'), 'A mensagem deve citar o sistema de origem');
-        Assert.areEqual(1, api.getLogs().size(), 'A falha também deve gerar os dados de log');
-        return api;
+        Assert.isFalse(api.isSuccess(), 'HTTP 401 não é sucesso');
+        Assert.areEqual(401, api.getStatusCode(), 'Status HTTP incorreto');
+        Assert.areEqual(1, api.getLogs().size(), 'A chamada com erro HTTP também gera log');
+        Assert.areEqual(401, api.getLogs()[0].statusCode.intValue(), 'Status HTTP no log');
+    }
+
+    @IsTest
+    static void deveDeixarACalloutExceptionSubirSemLog() {
+        Test.setMock(HttpCalloutMock.class, new OrgOriginGetEmpreendimentosApiMocks.ConsultarExcecaoCalloutMock());
+        OrgOriginGetEmpreendimentosApi api = new OrgOriginGetEmpreendimentosApi();
+
+        try {
+            api.send(OrgOriginGetEmpreendimentosApi.SEM_CORPO);
+            Assert.fail('A ApiBase padrão não trata CalloutException: ela deve subir para o Service');
+        } catch (CalloutException e) {
+            Assert.isTrue(e.getMessage().contains('Read timed out'), 'A mensagem original deve ser preservada');
+        }
+        Assert.isFalse(api.isSuccess(), 'Sem resposta não é sucesso');
+        Assert.isNull(api.getStatusCode(), 'Sem resposta não há status');
+        Assert.isNull(api.getResponseBody(), 'Sem resposta não há corpo');
+        Assert.areEqual(0, api.getLogs().size(), 'Sem resposta a ApiBase não monta log: o Service cria');
     }
 }

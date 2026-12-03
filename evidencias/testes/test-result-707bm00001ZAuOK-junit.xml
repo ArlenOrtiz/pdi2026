@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="force.apex" timestamp="2026-11-24T16:39:59.000Z" hostname="https://co1782129172879.my.salesforce.com" tests="32" failures="20"  errors="0"  time="3.13">
+        <properties>
+            <property name="outcome" value="Failed"/>
+            <property name="testsRan" value="32"/>
+            <property name="passing" value="12"/>
+            <property name="failing" value="20"/>
+            <property name="skipped" value="0"/>
+            <property name="passRate" value="38%"/>
+            <property name="failRate" value="63%"/>
+            <property name="testStartTime" value="Tue Nov 24 2026 13:39:59"/>
+            <property name="testSetupTimeInMs" value="5867"/>
+            <property name="testExecutionTime" value="3.13 s"/>
+            <property name="testTotalTime" value="9.00 s"/>
+            <property name="commandTime" value="0.19 s"/>
+            <property name="hostname" value="https://co1782129172879.my.salesforce.com"/>
+            <property name="orgId" value="00Dbm00000nAZreEAG"/>
+            <property name="username" value="arlen.ortiz@codeart.solutions.sdo"/>
+            <property name="testRunId" value="707bm00001ZAuOK"/>
+            <property name="userId" value="005bm00000RJuyDAAT"/>
+            <property name="coveredLines" value="185"/>
+            <property name="testRunCoverage" value="52%"/>
+            <property name="orgWideCoverage" value="0%"/>
+        </properties>
+        <testcase name="deveRegistrarLogQuandoQueueTerminaComExcecaoNaoTratada" classname="EmpreendimentosIntegracaoFinalizerTest" time="0.24">
+        </testcase>
+        <testcase name="naoDeveRegistrarLogQuandoQueueTerminaComSucesso" classname="EmpreendimentosIntegracaoFinalizerTest" time="0.01">
+        </testcase>
+        <testcase name="deveConverterUnidadeComNumerosNulos" classname="EmpreendimentosDTOTest" time="0.09">
+        </testcase>
+        <testcase name="deveLancarExcecaoQuandoNumeroEstiverForaDoContrato" classname="EmpreendimentosDTOTest" time="0.02">
+        </testcase>
+        <testcase name="deveTratarEmpreendimentoSemUnidadesECamposNulos" classname="EmpreendimentosDTOTest" time="0.01">
+        </testcase>
+        <testcase name="deveTratarPaginaSemRecords" classname="EmpreendimentosDTOTest" time="0.01">
+        </testcase>
+        <testcase name="testCustomHeadersAndTimeout" classname="ApiBaseTest" time="0.06">
+        </testcase>
+        <testcase name="testInitialState" classname="ApiBaseTest" time="0.03">
+        </testcase>
+        <testcase name="testSendError" classname="ApiBaseTest" time="0.02">
+        </testcase>
+        <testcase name="testSendSuccess" classname="ApiBaseTest" time="0.02">
+        </testcase>
+        <testcase name="deveDeixarACalloutExceptionSubirSemLog" classname="OrgOriginGetEmpreendimentosApiTest" time="0.06">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginGetEmpreendimentosApiTest.deveDeixarACalloutExceptionSubirSemLog: line 67, column 1]]></failure>
+        </testcase>
+        <testcase name="deveEnviarCorpoQuandoInformado" classname="OrgOriginGetEmpreendimentosApiTest" time="0.09">
+        </testcase>
+        <testcase name="deveEnviarPelaNamedCredentialERegistrarOLogDaChamada" classname="OrgOriginGetEmpreendimentosApiTest" time="0.01">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginGetEmpreendimentosApiTest.deveEnviarPelaNamedCredentialERegistrarOLogDaChamada: line 9, column 1]]></failure>
+        </testcase>
+        <testcase name="deveRegistrarOLogMesmoQuandoOStatusForDeErro" classname="OrgOriginGetEmpreendimentosApiTest" time="0.01">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginGetEmpreendimentosApiTest.deveRegistrarOLogMesmoQuandoOStatusForDeErro: line 53, column 1]]></failure>
+        </testcase>
+        <testcase name="deveUsarAProximaPaginaComoEndpoint" classname="OrgOriginGetEmpreendimentosApiTest" time="0.01">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginGetEmpreendimentosApiTest.deveUsarAProximaPaginaComoEndpoint: line 32, column 1]]></failure>
+        </testcase>
+        <testcase name="queueableDeveExecutarAImportacao" classname="EmpreendimentosIntegracaoTest" time="0.44">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.EmpreendimentosIntegracaoQueueable.execute: line 6, column 1]]></failure>
+        </testcase>
+        <testcase name="scheduleDeveAgendarACada4Horas" classname="EmpreendimentosIntegracaoTest" time="0.40">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.EmpreendimentosIntegracaoQueueable.execute: line 6, column 1]]></failure>
+        </testcase>
+        <testcase name="deveBuscarTodasAsPaginasDeEmpreendimentosEUnidades" classname="OrgOriginEmpreendimentosServiceTest" time="0.07">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosServiceTest.deveBuscarTodasAsPaginasDeEmpreendimentosEUnidades: line 36, column 1]]></failure>
+        </testcase>
+        <testcase name="deveDesfazerTudoQuandoGravacaoDasUnidadesFalha" classname="OrgOriginEmpreendimentosServiceTest" time="0.04">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.deveDesfazerTudoQuandoGravacaoDasUnidadesFalha: line 197, column 1]]></failure>
+        </testcase>
+        <testcase name="deveImportarComOPerfilDoUsuarioQueAgendaOJob" classname="OrgOriginEmpreendimentosServiceTest" time="1.20">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.deveImportarComOPerfilDoUsuarioQueAgendaOJob: line 91, column 1]]></failure>
+        </testcase>
+        <testcase name="deveInserirNovosEAtualizarExistentesSemDuplicar" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.deveInserirNovosEAtualizarExistentesSemDuplicar: line 54, column 1]]></failure>
+        </testcase>
+        <testcase name="deveListarNoLogTodasAsUnidadesComProblemaPeloCodigo" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.deveListarNoLogTodasAsUnidadesComProblemaPeloCodigo: line 204, column 1]]></failure>
+        </testcase>
+        <testcase name="deveRegistrarLogMesmoComRespostaMuitoGrande" classname="OrgOriginEmpreendimentosServiceTest" time="0.02">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.deveRegistrarLogMesmoComRespostaMuitoGrande: line 181, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoFalharOTokenOAuth" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoFalharOTokenOAuth: line 118, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoIndisponivel" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoIndisponivel: line 130, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoNaoAutorizado" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoNaoAutorizado: line 107, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoOcorreTimeout" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoOcorreTimeout: line 137, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoPaginaDeUnidadesForInvalida" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoPaginaDeUnidadesForInvalida: line 159, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoPaginacaoVierSemProximaUrl" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoPaginacaoVierSemProximaUrl: line 173, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoRespostaInvalida" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoRespostaInvalida: line 152, column 1]]></failure>
+        </testcase>
+        <testcase name="naoDeveGravarQuandoStatusForRejeitado" classname="OrgOriginEmpreendimentosServiceTest" time="0.03">
+            <failure message="System.NullPointerException: Argument 1 cannot be null"><![CDATA[Class.ApiBase.send: line 38, column 1
+Class.OrgOriginEmpreendimentosService.enviar: line 98, column 1
+Class.OrgOriginEmpreendimentosService.consultarEmpreendimentos: line 68, column 1
+Class.OrgOriginEmpreendimentosService.importar: line 49, column 1
+Class.OrgOriginEmpreendimentosServiceTest.executar: line 218, column 1
+Class.OrgOriginEmpreendimentosServiceTest.naoDeveGravarQuandoStatusForRejeitado: line 144, column 1]]></failure>
+        </testcase>
+    </testsuite>
+</testsuites>

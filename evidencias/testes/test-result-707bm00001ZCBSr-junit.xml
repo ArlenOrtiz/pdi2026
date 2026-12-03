@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="force.apex" timestamp="2026-11-24T16:54:42.000Z" hostname="https://co1782129172879.my.salesforce.com" tests="32" failures="0"  errors="0"  time="3.16">
+        <properties>
+            <property name="outcome" value="Successful"/>
+            <property name="testsRan" value="32"/>
+            <property name="passing" value="32"/>
+            <property name="failing" value="0"/>
+            <property name="skipped" value="0"/>
+            <property name="passRate" value="100%"/>
+            <property name="failRate" value="0%"/>
+            <property name="testStartTime" value="Tue Nov 24 2026 13:54:42"/>
+            <property name="testSetupTimeInMs" value="3542"/>
+            <property name="testExecutionTime" value="3.16 s"/>
+            <property name="testTotalTime" value="6.70 s"/>
+            <property name="commandTime" value="0.27 s"/>
+            <property name="hostname" value="https://co1782129172879.my.salesforce.com"/>
+            <property name="orgId" value="00Dbm00000nAZreEAG"/>
+            <property name="username" value="arlen.ortiz@codeart.solutions.sdo"/>
+            <property name="testRunId" value="707bm00001ZCBSr"/>
+            <property name="userId" value="005bm00000RJuyDAAT"/>
+            <property name="coveredLines" value="302"/>
+            <property name="testRunCoverage" value="84%"/>
+            <property name="orgWideCoverage" value="1%"/>
+        </properties>
+        <testcase name="deveDeixarACalloutExceptionSubirSemLog" classname="OrgOriginGetEmpreendimentosApiTest" time="0.19">
+        </testcase>
+        <testcase name="deveEnviarCorpoQuandoInformado" classname="OrgOriginGetEmpreendimentosApiTest" time="0.10">
+        </testcase>
+        <testcase name="deveEnviarPelaNamedCredentialERegistrarOLogDaChamada" classname="OrgOriginGetEmpreendimentosApiTest" time="0.01">
+        </testcase>
+        <testcase name="deveRegistrarOLogMesmoQuandoOStatusForDeErro" classname="OrgOriginGetEmpreendimentosApiTest" time="0.01">
+        </testcase>
+        <testcase name="deveUsarAProximaPaginaComoEndpoint" classname="OrgOriginGetEmpreendimentosApiTest" time="0.01">
+        </testcase>
+        <testcase name="deveConverterUnidadeComNumerosNulos" classname="EmpreendimentosDTOTest" time="0.04">
+        </testcase>
+        <testcase name="deveLancarExcecaoQuandoNumeroEstiverForaDoContrato" classname="EmpreendimentosDTOTest" time="0.02">
+        </testcase>
+        <testcase name="deveTratarEmpreendimentoSemUnidadesECamposNulos" classname="EmpreendimentosDTOTest" time="0.01">
+        </testcase>
+        <testcase name="deveTratarPaginaSemRecords" classname="EmpreendimentosDTOTest" time="0.01">
+        </testcase>
+        <testcase name="deveRegistrarLogQuandoQueueTerminaComExcecaoNaoTratada" classname="EmpreendimentosIntegracaoFinalizerTest" time="0.23">
+        </testcase>
+        <testcase name="naoDeveRegistrarLogQuandoQueueTerminaComSucesso" classname="EmpreendimentosIntegracaoFinalizerTest" time="0.02">
+        </testcase>
+        <testcase name="testCustomHeadersAndTimeout" classname="ApiBaseTest" time="0.04">
+        </testcase>
+        <testcase name="testInitialState" classname="ApiBaseTest" time="0.02">
+        </testcase>
+        <testcase name="testSendError" classname="ApiBaseTest" time="0.01">
+        </testcase>
+        <testcase name="testSendSuccess" classname="ApiBaseTest" time="0.02">
+        </testcase>
+        <testcase name="queueableDeveExecutarAImportacao" classname="EmpreendimentosIntegracaoTest" time="0.45">
+        </testcase>
+        <testcase name="scheduleDeveAgendarACada4Horas" classname="EmpreendimentosIntegracaoTest" time="0.32">
+        </testcase>
+        <testcase name="deveBuscarTodasAsPaginasDeEmpreendimentosEUnidades" classname="OrgOriginEmpreendimentosServiceTest" time="0.05">
+        </testcase>
+        <testcase name="deveDesfazerTudoQuandoGravacaoDasUnidadesFalha" classname="OrgOriginEmpreendimentosServiceTest" time="0.24">
+        </testcase>
+        <testcase name="deveImportarComOPerfilDoUsuarioQueAgendaOJob" classname="OrgOriginEmpreendimentosServiceTest" time="0.36">
+        </testcase>
+        <testcase name="deveInserirNovosEAtualizarExistentesSemDuplicar" classname="OrgOriginEmpreendimentosServiceTest" time="0.28">
+        </testcase>
+        <testcase name="deveListarNoLogTodasAsUnidadesComProblemaPeloCodigo" classname="OrgOriginEmpreendimentosServiceTest" time="0.13">
+        </testcase>
+        <testcase name="deveRegistrarLogMesmoComRespostaMuitoGrande" classname="OrgOriginEmpreendimentosServiceTest" time="0.09">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoFalharOTokenOAuth" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoIndisponivel" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoNaoAutorizado" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoOcorreTimeout" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoPaginaDeUnidadesForInvalida" classname="OrgOriginEmpreendimentosServiceTest" time="0.07">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoPaginacaoVierSemProximaUrl" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoRespostaInvalida" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+        <testcase name="naoDeveGravarQuandoStatusForRejeitado" classname="OrgOriginEmpreendimentosServiceTest" time="0.06">
+        </testcase>
+    </testsuite>
+</testsuites>

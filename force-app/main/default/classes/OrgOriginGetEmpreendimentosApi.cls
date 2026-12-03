@@ -4,6 +4,10 @@
  */
 public class OrgOriginGetEmpreendimentosApi extends OrgOriginApiBase {
 
+    // GET nao tem corpo, mas a ApiBase do pacote sempre chama req.setBody(payload),
+    // e setBody(null) lanca NullPointerException: o GET envia corpo vazio
+    public static final String SEM_CORPO = '';
+
     private static final String SOQL =
           'SELECT Name, CA_CodigoEmpreendimento__c, CA_Cidade__c, CA_UF__c, CA_Status__c, CA_PrevisaoEntrega__c, '
         + '(SELECT Name, CA_CodigoUnidade__c, CA_Andar__c, CA_Status__c, CA_AreaPrivativa__c, '
