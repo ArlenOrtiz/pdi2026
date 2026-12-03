@@ -68,5 +68,15 @@
         <members>Case.CA_ResponderReclameAqui</members>
         <name>QuickAction</name>
     </types>
+    <types>
+        <!-- Record type da SDO usado nos Cases importados: libera Origin "Reclame Aqui". Em outra org, use o dela -->
+        <members>Case.SDO_Service_Case</members>
+        <name>RecordType</name>
+    </types>
+    <types>
+        <!-- Case.Origin: valor "Reclame Aqui" -->
+        <members>CaseOrigin</members>
+        <name>StandardValueSet</name>
+    </types>
     <version>67.0</version>
 </Package>

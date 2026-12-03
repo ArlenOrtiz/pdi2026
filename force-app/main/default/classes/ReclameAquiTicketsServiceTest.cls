@@ -42,6 +42,7 @@ private class ReclameAquiTicketsServiceTest {
         Assert.areEqual('Recebi o produto com a tela trincada.', criado.Description, 'Descrição');
         Assert.areEqual('Maria Souza', criado.SuppliedName, 'Nome do consumidor');
         Assert.areEqual('maria@exemplo.com', criado.SuppliedEmail, 'E-mail do consumidor');
+        Assert.areEqual(ReclameAquiTicketsService.ORIGEM_CASO, criado.Origin, 'Origem do caso');
         Assert.areEqual('5', criado.CA_StatusRA__c, 'Status inicial do RA');
         Assert.areEqual(Datetime.newInstanceGmt(2026, 11, 27, 19, 40, 0), criado.CA_UltimaModificacaoRA__c, 'Última modificação');
         Assert.isTrue(criado.CA_AtivoRA__c, 'Ticket ativo');
@@ -232,7 +233,7 @@ private class ReclameAquiTicketsServiceTest {
     private static Map<String, Case> casosPorTicket() {
         Map<String, Case> porTicket = new Map<String, Case>();
         for (Case caso : [
-                SELECT Subject, Description, SuppliedName, SuppliedEmail, CA_IdTicketRA__c, CA_IdPublicoRA__c,
+                SELECT Subject, Description, Origin, SuppliedName, SuppliedEmail, CA_IdTicketRA__c, CA_IdPublicoRA__c,
                     CA_AtivoRA__c, CA_StatusRA__c, CA_UltimaModificacaoRA__c, CA_NotaRA__c
                 FROM Case
                 WHERE CA_IdTicketRA__c != null]) {

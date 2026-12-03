@@ -35,8 +35,15 @@ Cenários de erro do Flow validados na tela em 02/12 (caso 00001429 / RA-0000210
 mensagem vazia bloqueada pelo campo obrigatório; mensagem privada antes da resposta pública → tela vermelha
 "Ação indisponível..." (409/4093) com log 409 traduzido; "Voltar e corrigir" mantém a escolha e a mensagem.
 
-## 4. Pendências conhecidas
+## 4. Origem do Case e agendamento (03/12/2026, ADMIN-959)
 
-- Agendamento ainda não ativado: `ReclameAquiTicketsIntegracaoSchedule.agendar()`.
-- `Case.Origin` "Reclame Aqui" ainda não decidido.
+- `Case.Origin` ganhou o valor "Reclame Aqui" (StandardValueSet `CaseOrigin` e record type `SDO_Service_Case`),
+  gravado pelo `ReclameAquiTicketsService` em todo Case importado. Deploy 0Afbm00000qul38CAA (4/4).
+- Testes SDO 707bm00001bpVxE: 58/58, 100% nas 13 classes (arquivos em `sdo-origin/`).
+- Agendamento ativo: `Integracao Reclame Aqui Tickets` (CronTrigger 08ebm00001C8IEzAAN), cron `0 0 * * * ?`
+  (a cada hora cheia). Importação de conferência (job 707bm00001bqBoN) Completed, 0 erros, log GET 200;
+  Cases 00001504 e 00001505 com Origin "Reclame Aqui". Cases antigos mudam quando o ticket for alterado na RA.
+
+## 5. Pendências conhecidas
+
 - Pré-requisitos fora destes manifests: External Credential `CA_OrgBase` (`manifest/package.xml`) e o pacote CodeLogger na SDO.

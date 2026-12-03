@@ -33,6 +33,9 @@ public with sharing class ReclameAquiTicketsService {
     private static final String METODO_UPSERT = 'UPSERT';
     private static final String METODO_APEX = 'APEX';
 
+    // Valor do picklist padrão Case.Origin (StandardValueSet CaseOrigin) para os Cases vindos da RA
+    public static final String ORIGEM_CASO = 'Reclame Aqui';
+
     // Interrompe a importação e leva o motivo até o importar()
     private class FalhaIntegracaoException extends Exception {
         public String tipo;
@@ -239,6 +242,7 @@ public with sharing class ReclameAquiTicketsService {
             CA_NotaRA__c = dto.nota,
             CA_ResolvidoRA__c = dto.resolvido,
             CA_PodeSolicitarAvaliacaoRA__c = dto.podeSolicitarAvaliacao,
+            Origin = ORIGEM_CASO,
             Subject = dto.titulo,
             Description = dto.descricao,
             SuppliedName = dto.nomeConsumidor,
